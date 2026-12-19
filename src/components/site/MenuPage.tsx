@@ -1,0 +1,101 @@
+import Link from 'next/link'
+import { getMenu, getSettings, mediaUrl } from '@/lib/data'
+import { ADDITIVES, ALLERGENS } from '@/lib/constants'
+import type { HoursRow } from '@/lib/hours'
+import { MenuBoard, type BoardCategory } from './MenuBoard'
+import { OpenStatus } from './OpenStatus'
+
+export async function MenuPage({ menu }: { menu: 'main' | 'breakfast' }) {
+  const [cats, s] = await Promise.all([getMenu(menu), getSettings()])
+  const breakfast = menu === 'breakfast'
+
+  const board: BoardCategory[] = cats.map((c) => ({
+    id: c.id,
+    slug: c.slug,
+    name: c.name,
+    subtitle: c.subtitle,
+    note: c.note,
+    image: mediaUrl(c.image, 'card'),
+    items: c.menuItems.map((i) => ({
+      id: i.id,
+      name: i.name,
+      description: i.description,
+      prices: (i.prices || []).map((p) => ({ label: p.label, price: p.price })),
+      allergens: (i.allergens || []) as string[],
+      additives: (i.additives || []) as string[],
+      badges: (i.badges || []) as string[],
+    })),
+  }))
+
+  const hours = ((breakfast ? s.breakfastHours : s.openingHours) || []) as HoursRow[]
+  const allergenNames = Object.fromEntries(ALLERGENS.map((a) => [a.value, a.label]))
+  const additiveNames = Object.fromEntries(ADDITIVES.map((a) => [a.value, a.label]))
+
+  return (
+    <>
+      <section className="page-hero on-dark patterned" style={{ position: 'relative' }}>
+        <div className="container">
+          <span className="kicker">{breakfast ? 'Kahvaltı · täglich ab 8:30 Uhr' : 'Alles frisch & 100 % helal'}</span>
+          <h1>{breakfast ? 'Frühstückskarte' : 'Speisekarte'}</h1>
+          <p>
+            {breakfast
+              ? 'Türkisches Frühstück, Tostlar, Eierspeisen und Çay – der beste Start in den Tag am Schweizer Eck.'
+              : 'Döner, Dürüm, Köfte, Lahmacun, Pizza & mehr – zum Hieressen oder Mitnehmen. Vorbestellung unter ' + s.phone + '.'}
+          </p>
+          <div style={{ marginTop: 22 }}>
+            <OpenStatus hours={hours} />
+          </div>
+          <div className="menu-tabs" role="tablist">
+            <Link href="/speisekarte" aria-current={!breakfast ? 'page' : undefined}>
+              Speisekarte
+            </Link>
+            <Link href="/fruehstueck" aria-current={breakfast ? 'page' : undefined}>
+              Frühstück
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <MenuBoard categories={board} allergenNames={allergenNames} additiveNames={additiveNames} />
+
+      <div className="container" style={{ paddingBottom: 96 }}>
+        <aside className="legend" aria-labelledby="legend-h">
+          <h2 id="legend-h">Allergene & Zusatzstoffe</h2>
+          <div className="legend-cols">
+            <div>
+              <h3>Allergene</h3>
+              <ul>
+                {ALLERGENS.map((a) => (
+                  <li key={a.value}>
+                    <b>{a.value}</b> {a.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Zusatzstoffe</h3>
+              <ul>
+                {ADDITIVES.map((a) => (
+                  <li key={a.value}>
+                    <b>{a.value}</b> {a.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="halal-note">
+            <span className="halal-seal">
+              100%
+              <br />
+              helal
+            </span>
+            <div>
+              {s.halalNote && <p>{s.halalNote}</p>}
+              {s.menuFootnote && <p style={{ fontWeight: 400, color: 'var(--ink-soft)', marginTop: 6 }}>{s.menuFootnote}</p>}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </>
+  )
+}

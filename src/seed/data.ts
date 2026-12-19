@@ -1,0 +1,325 @@
+// Startdaten – übernommen von der bisherigen Website sultan-ahmet.de (Stand 12/2026),
+// bereinigt (Tippfehler, doppelte Einträge, „*“-Kennzeichnung beim Kalbsdöner aufgelöst).
+
+type P = { label?: string; price: number }
+export type SeedItem = {
+  name: string
+  description?: string
+  prices: P[]
+  allergens?: string[]
+  additives?: string[]
+  badges?: string[]
+  image?: string
+  featured?: boolean
+}
+export type SeedCategory = {
+  name: string
+  slug: string
+  subtitle?: string
+  note?: string
+  menu: 'main' | 'breakfast'
+  image?: string
+  items: SeedItem[]
+}
+
+const one = (price: number): P[] => [{ price }]
+const kg = (small: number, large: number): P[] => [
+  { label: 'klein', price: small },
+  { label: 'groß', price: large },
+]
+
+// Kalbsdöner laut alter Karte: a,c,f,j,k
+const DOENER = ['a', 'c', 'f', 'j', 'k']
+const CHICKEN = ['f', 'j', 'k']
+const SUCUK_ADD = ['4', '7', '9', '11']
+const VEG = ['vegetarian']
+
+export const categories: SeedCategory[] = [
+  {
+    name: 'Ekmek Döner',
+    slug: 'ekmek-doener',
+    subtitle: 'Im frisch gebackenen Fladenbrot',
+    menu: 'main',
+    image: 'doener-ekmek.jpg',
+    items: [
+      { name: 'Döner Ekmek', description: 'Kalbsdöner mit Salat und Sauce', prices: kg(4, 6), allergens: DOENER, image: 'doener-ekmek.jpg', featured: true },
+      { name: 'Hähnchen Ekmek', description: 'Hähnchendöner mit Salat und Sauce', prices: kg(4, 6), allergens: CHICKEN },
+      { name: 'Veggie Ekmek', description: 'mit Weichkäse, Salat und Sauce', prices: one(4.5), allergens: ['a', 'f'], badges: VEG },
+      { name: 'Falafel Ekmek', description: 'mit Salat und Sauce', prices: one(4.5), allergens: ['a', 'c', 'f', 'l'], additives: ['11'], badges: VEG },
+      { name: 'Sucuk Ekmek', description: 'mit Salat und Sauce', prices: one(6.5), allergens: ['a', 'f'], additives: SUCUK_ADD },
+      { name: 'XXL Döner Ekmek', description: 'Die große Portion – mit Salat und Sauce', prices: one(8.5), allergens: DOENER, image: 'doener-orange.jpg' },
+      { name: 'XXL Hähnchen Ekmek', description: 'Die große Portion – mit Salat und Sauce', prices: one(8.5), allergens: CHICKEN },
+    ],
+  },
+  {
+    name: 'Dürüm & Rollo',
+    slug: 'duerum-rollo',
+    subtitle: 'Im Yufkabrot gerollt',
+    menu: 'main',
+    image: 'lahmacun-duerum.jpg',
+    items: [
+      { name: 'Döner Dürüm', description: 'mit Salat und Sauce', prices: one(7.5), allergens: DOENER },
+      { name: 'Hähnchen Dürüm', description: 'mit Salat und Sauce', prices: one(7.5), allergens: ['a', ...CHICKEN] },
+      { name: 'Döner Rollo', description: 'mit Goudakäse, Salat und Sauce', prices: one(8.5), allergens: DOENER, additives: ['1', '7'] },
+      { name: 'Hähnchen Rollo', description: 'mit Goudakäse, Salat und Sauce', prices: one(8.5), allergens: ['a', ...CHICKEN], additives: ['1', '7'] },
+      { name: 'Veggie Rollo', description: 'mit Goudakäse, Weichkäse, Salat und Sauce', prices: one(8.5), allergens: ['a', 'f'], additives: ['1', '7'], badges: VEG },
+      { name: 'Falafel Rollo', description: 'mit Goudakäse, Salat und Sauce', prices: one(8.5), allergens: ['a', 'c', 'f', 'l'], additives: ['11'], badges: VEG },
+      { name: 'Thunfisch Rollo', description: 'mit Goudakäse, Salat und Sauce', prices: one(8.5), allergens: ['a', 'f'], additives: ['1', '7'] },
+      { name: 'Sucuk Rollo', description: 'mit Goudakäse, Salat und Sauce', prices: one(9), allergens: ['a', 'f'], additives: ['1', ...SUCUK_ADD] },
+    ],
+  },
+  {
+    name: 'Röllchen',
+    slug: 'roellchen',
+    subtitle: 'Im Tortillabrot mit Goudakäse',
+    menu: 'main',
+    items: [
+      { name: 'Döner Röllchen', description: 'mit Goudakäse, Salat und Sauce', prices: one(6), allergens: DOENER, additives: ['1', '7'] },
+      { name: 'Hähnchen Röllchen', description: 'mit Goudakäse, Salat und Sauce', prices: one(6), allergens: ['a', ...CHICKEN], additives: ['1', '7'] },
+      { name: 'Veggie Röllchen', description: 'mit Goudakäse, Weichkäse, Salat und Sauce', prices: one(6), allergens: ['a', 'f'], additives: ['1', '7'], badges: VEG },
+      { name: 'Falafel Röllchen', description: 'mit Goudakäse, Salat und Sauce', prices: one(6), allergens: ['a', 'c', 'f', 'l'], additives: ['11'], badges: VEG },
+      { name: 'Sucuk Röllchen', description: 'mit Goudakäse, Salat und Sauce', prices: one(6), allergens: ['a', 'f'], additives: ['1', ...SUCUK_ADD] },
+    ],
+  },
+  {
+    name: 'Sultan Ahmet Specials',
+    slug: 'specials',
+    subtitle: 'Tellergerichte',
+    menu: 'main',
+    image: 'haehnchen-teller.jpg',
+    items: [
+      { name: 'Iskender', description: 'Döner auf gerösteten Brotwürfeln mit hausgemachter Joghurt- und heißer Tomatensauce, übergossen mit aufgeschäumter Butter', prices: one(13), allergens: DOENER, badges: ['homemade'], featured: true },
+      { name: 'Döner Teller', description: 'mit Pommes oder Reis, Salat und Sauce', prices: one(10), allergens: DOENER },
+      { name: 'Hähnchen Teller', description: 'mit Pommes oder Reis, Salat und Sauce', prices: one(10), allergens: CHICKEN, image: 'haehnchen-teller.jpg', featured: true },
+      { name: 'Köfte Teller', description: 'Hausgemachte Köfte mit Pommes oder Reis, Salat und Sauce', prices: one(12), allergens: ['a', 'f'], badges: ['homemade'], image: 'koefte-teller.jpg', featured: true },
+      { name: 'Sucuk Teller', description: 'mit Pommes oder Reis, Salat und Sauce', prices: one(12), additives: SUCUK_ADD },
+      { name: 'Falafel Teller', description: 'mit Pommes oder Reis, Salat und Sauce', prices: one(10), allergens: ['a', 'c', 'f', 'l'], additives: ['11'], badges: VEG },
+      { name: 'Röllchen Spezial', description: 'Hähnchendöner mit Käse im Tortillateig umwickelt, dazu Pommes, Salat und Sauce', prices: one(12), allergens: CHICKEN },
+    ],
+  },
+  {
+    name: 'Lahmacun',
+    slug: 'lahmacun',
+    subtitle: 'Türkische Pizza',
+    menu: 'main',
+    items: [
+      { name: 'Lahmacun', description: 'mit Salat und Sauce', prices: one(4.5), allergens: ['a', 'f'], image: 'lahmacun-duerum.jpg', featured: true },
+      { name: 'Lahmacun mit Döner', description: 'mit Dönerfleisch, Salat und Sauce', prices: one(7), allergens: DOENER },
+      { name: 'Lahmacun mit Hähnchen', description: 'mit Hähnchenfleisch, Salat und Sauce', prices: one(7), allergens: ['a', ...CHICKEN] },
+      { name: 'Lahmacun mit Falafel', description: 'mit Falafel, Salat und Sauce', prices: one(7), allergens: ['a', 'c', 'f', 'l'], additives: ['11'] },
+      { name: 'Lahmacun mit Sucuk', description: 'mit Sucuk, Salat und Sauce', prices: one(7.5), allergens: ['a', 'f'], additives: SUCUK_ADD },
+    ],
+  },
+  {
+    name: 'Köfte & Burger',
+    slug: 'koefte-burger',
+    subtitle: 'Hausgemacht',
+    menu: 'main',
+    image: 'burger-menue.jpg',
+    items: [
+      { name: 'Köfte Ekmek', description: 'Hausgemachte Köfte im Fladenbrot mit Salat und Sauce', prices: one(6.5), allergens: ['a', 'f'], badges: ['homemade'] },
+      { name: 'Hamburger', description: 'mit Salat, Tomaten, Zwiebeln, Gewürzgurke und Sauce', prices: one(5), allergens: ['a', 'f'], badges: ['homemade'] },
+      { name: 'Cheeseburger', description: 'mit Salat, Tomaten, Zwiebeln, Gewürzgurken, Goudakäse und Sauce', prices: one(5.5), allergens: ['a', 'f'], additives: ['1', '7'], badges: ['homemade'], image: 'burger-menue.jpg' },
+      { name: 'Chilli Cheeseburger', description: 'mit Salat, Tomaten, Zwiebeln, Jalapeños, Cheddar und Sauce', prices: one(6), allergens: ['a', 'f'], badges: ['homemade', 'spicy'] },
+      { name: 'Chicken Burger', description: 'mit Salat, Tomaten, Zwiebeln und Sauce', prices: one(5), allergens: ['f'], badges: ['homemade'] },
+      { name: 'Currywurst', description: 'mit Brot und Sauce', prices: one(3), additives: ['1', '4', '9'], image: 'currywurst.jpg' },
+      { name: 'Hotdog', description: 'mit Sauce, Röstzwiebeln und Gewürzgurken', prices: one(3), additives: ['1', '4', '9'], image: 'hotdog.jpg' },
+    ],
+  },
+  {
+    name: 'Foodbox',
+    slug: 'foodbox',
+    subtitle: 'Bigbox inklusive Salat',
+    menu: 'main',
+    image: 'doener-klassik.jpg',
+    items: [
+      { name: 'Döner-Box', description: 'mit Pommes oder Reis und Sauce', prices: kg(4.5, 6), allergens: DOENER },
+      { name: 'Hähnchen-Box', description: 'mit Pommes oder Reis und Sauce', prices: kg(4.5, 6), allergens: CHICKEN },
+      { name: 'Veggie-Box', description: 'mit Pommes oder Reis, Salat und Sauce', prices: one(6), allergens: ['f'], badges: VEG },
+      { name: 'Falafel-Box', description: 'mit Pommes oder Reis und Sauce', prices: one(6), allergens: ['a', 'c', 'l'], additives: ['11'], badges: VEG },
+      { name: 'Sucuk-Box', description: 'mit Pommes oder Reis und Sauce', prices: one(6.5), additives: SUCUK_ADD },
+    ],
+  },
+  {
+    name: 'Pizza Italia',
+    slug: 'pizza',
+    subtitle: '28 cm',
+    note: 'Alle Pizzen mit Goudakäse, Tomatensauce und Zwiebeln',
+    menu: 'main',
+    image: 'pizza.jpg',
+    items: [
+      { name: 'Margherita', prices: one(9), allergens: ['a', 'f'], additives: ['1', '7'], badges: VEG, image: 'pizza.jpg' },
+      { name: 'Döner Pizza', prices: one(10), allergens: DOENER, additives: ['1', '7'] },
+      { name: 'Hähnchen Pizza', prices: one(10), allergens: ['a', ...CHICKEN], additives: ['1', '7'] },
+      { name: 'Sucuk Pizza', prices: one(10), allergens: ['a', 'f'], additives: ['1', ...SUCUK_ADD] },
+      { name: 'Salami Pizza', prices: one(10), allergens: ['a', 'f'], additives: ['1', '4', '7'] },
+      { name: 'Thunfisch Pizza', prices: one(10), allergens: ['a', 'f'] },
+      { name: 'Champignons Pizza', prices: one(10), allergens: ['a', 'f'], badges: VEG },
+    ],
+  },
+  {
+    name: 'Salate',
+    slug: 'salate',
+    subtitle: 'Mit Dressing nach Wahl',
+    menu: 'main',
+    image: 'salat.jpg',
+    items: [
+      { name: 'Krautsalat', prices: one(4), badges: VEG },
+      { name: 'Mischmasch Salat', description: 'Eisbergsalat, Krautsalat, Bauernsalat, Zwiebeln, Weichkäse und Mais', prices: one(5), allergens: ['f'], badges: VEG, image: 'salat.jpg' },
+      { name: 'Döner-Salat', description: 'Eisbergsalat, Krautsalat, Bauernsalat, Zwiebeln, Weichkäse und Dönerfleisch', prices: one(5.5), allergens: DOENER },
+      { name: 'Hähnchen-Salat', description: 'Eisbergsalat, Krautsalat, Bauernsalat, Zwiebeln, Weichkäse und Hähnchenfleisch', prices: one(5.5), allergens: CHICKEN },
+      { name: 'Thunfisch-Salat', description: 'Eisbergsalat, Krautsalat, Bauernsalat, Zwiebeln, Weichkäse und Thunfisch', prices: one(5.5), allergens: ['f'] },
+    ],
+  },
+  {
+    name: 'Fingerfood',
+    slug: 'fingerfood',
+    menu: 'main',
+    items: [
+      { name: 'Nuggets (6 Stück)', description: 'mit Sauce', prices: one(3.5), allergens: ['a', 'c', 'f'], additives: ['7'] },
+      { name: 'Nuggets (9 Stück)', description: 'mit Sauce', prices: one(5), allergens: ['a', 'c', 'f'], additives: ['7'] },
+      { name: 'Pommes', description: 'mit Mayo & Ketchup', prices: kg(3, 4.5), badges: VEG },
+      { name: 'Steakhouse Frites', description: 'mit Mayo & Ketchup', prices: kg(3, 4.5), badges: VEG },
+    ],
+  },
+  {
+    name: 'Menüs',
+    slug: 'menues',
+    subtitle: 'Jeweils mit Pommes und Getränk (0,33 l)',
+    menu: 'main',
+    items: [
+      { name: 'Döner Menü', description: 'Döner + Pommes + Getränk · Kalbs- oder Hähnchendöner', prices: one(10.4), allergens: DOENER },
+      { name: 'Sucuk Menü', description: 'Sucuk Ekmek + Pommes + Getränk', prices: one(10.9), allergens: ['a', 'f'], additives: SUCUK_ADD },
+      { name: 'Lahmacun Menü', description: 'Lahmacun + Pommes + Getränk · Kalbs- oder Hähnchendöner', prices: one(10.4), allergens: ['a', 'f'] },
+      { name: 'Röllchen Menü', description: 'Röllchen + Pommes + Getränk · Kalbs- oder Hähnchendöner', prices: one(10.4), allergens: DOENER, additives: ['1', '7'] },
+      { name: 'Chicken Burger Menü', description: 'Chicken Burger + Steakhouse Frites + Getränk', prices: one(9.4), allergens: ['f'] },
+      { name: 'Hamburger Menü', description: 'Hamburger + Steakhouse Frites + Getränk', prices: one(9.4), allergens: ['a', 'f'] },
+      { name: 'Cheeseburger Menü', description: 'Cheeseburger + Steakhouse Frites + Getränk', prices: one(9.9), allergens: ['a', 'f'], additives: ['1', '7'] },
+      { name: 'Chilli Cheeseburger Menü', description: 'Chilli Cheeseburger + Steakhouse Frites + Getränk', prices: one(10.4), allergens: ['a', 'f'], badges: ['spicy'] },
+    ],
+  },
+  {
+    name: 'Extras & Saucen',
+    slug: 'extras',
+    menu: 'main',
+    items: [
+      { name: 'Weichkäse', prices: one(1), allergens: ['f'] },
+      { name: 'Ei', prices: one(1), allergens: ['c'] },
+      { name: 'Pastırma', prices: one(1), additives: ['1', '4', '9'] },
+      { name: 'Champignons', prices: one(1), additives: ['1', '4', '9'] },
+      { name: 'Jalapeños', prices: one(1), additives: ['1'], badges: ['spicy'] },
+      { name: 'Extra Dönerfleisch', prices: one(1.5) },
+      { name: 'Extra Patty (110 g)', prices: one(2) },
+      { name: 'Sucuk', prices: one(2), additives: SUCUK_ADD },
+      { name: 'Tzatziki', prices: one(1), allergens: ['f'] },
+      { name: 'Cocktailsauce', prices: one(1), allergens: ['c', 'f'], additives: ['7', '8', '11'] },
+      { name: 'Currysauce', prices: one(1), allergens: ['c'], additives: ['7', '8', '11'] },
+      { name: 'Scharfe Paste (Acı Ezme)', prices: one(2), badges: ['spicy'] },
+      { name: 'Ketchup', prices: one(0.5) },
+      { name: 'Mayonnaise', prices: one(0.5) },
+    ],
+  },
+  {
+    name: 'Getränke',
+    slug: 'getraenke',
+    subtitle: 'Inkl. 0,25 € Pfand',
+    menu: 'main',
+    items: [
+      { name: 'Softdrinks', description: 'Verschiedene Sorten', prices: [{ label: '0,33 l', price: 2 }, { label: '0,5 l', price: 2.5 }, { label: '1,0 l', price: 2.9 }] },
+      { name: 'Ayran', description: '0,25 l', prices: one(1.5) },
+      { name: 'Capri-Sun', prices: one(0.7) },
+      { name: 'Mineralwasser', description: '0,5 l', prices: one(2) },
+      { name: 'Apfelschorle', description: '0,5 l', prices: one(2) },
+      { name: 'Ice Tea', description: '0,5 l', prices: one(2) },
+    ],
+  },
+
+  // ---------------- Frühstückskarte ----------------
+  {
+    name: 'Frühstück',
+    slug: 'kahvalti',
+    subtitle: 'Kahvaltı – mit türkischem Brot und Çay oder Filterkaffee (0,2 l)',
+    menu: 'breakfast',
+    image: 'fruehstueck.jpg',
+    items: [
+      {
+        name: 'Frühstück vegetarisch',
+        description: 'Butter, Schokolade, Honig, Marmelade, Streichkäse · Gouda, Weichkäse, Gurken, Tomaten, schwarze und grüne Oliven',
+        prices: one(5),
+        badges: VEG,
+      },
+      {
+        name: 'Frühstück mit Aufschnitt',
+        description: 'Wie vegetarisch, zusätzlich mit Sucuk (Rind), Salami (Geflügel) und Pastırma (Rind)',
+        prices: one(6),
+        image: 'fruehstueck.jpg',
+      },
+    ],
+  },
+  {
+    name: 'Eierspeisen',
+    slug: 'eierspeisen',
+    menu: 'breakfast',
+    items: [
+      { name: 'Rührei', description: 'Zwei Eier, Butter (tereyağı), Salz & Pfeffer', prices: one(3.5), allergens: ['c', 'f'], badges: VEG },
+      { name: 'Sucuk mit Ei', description: 'Zwei Eier, Sucuk, Butter, Salz & Pfeffer', prices: one(2.5), allergens: ['c', 'f'], additives: SUCUK_ADD },
+      { name: 'Menemen', description: 'Peperoni (nicht scharf), Tomaten, zwei Eier, Butter, Salz & Pfeffer', prices: one(5.5), allergens: ['c', 'f'], badges: VEG },
+    ],
+  },
+  {
+    name: 'Toasts',
+    slug: 'tostlar',
+    subtitle: 'Tostlar – im türkischen Brot, mit Butter überbacken',
+    menu: 'breakfast',
+    items: [
+      { name: 'Käse Toast (Peynirli Tost)', description: 'gefüllt mit geriebenem Gouda', prices: one(2.5), allergens: ['a', 'f'], badges: VEG },
+      { name: 'Sucuk Toast (Sucuklu Tost)', description: 'mit Gouda und gebratenem Sucuk', prices: one(4), allergens: ['a', 'f'], additives: SUCUK_ADD },
+      { name: 'Pastırma Toast', description: 'mit Gouda und gebratenem Pastırma (Rinderschinken)', prices: one(4), allergens: ['a', 'f'] },
+      { name: 'Ayvalık Toast', description: 'mit Gouda, Salami, Sucuk, Zwiebeln, Eisbergsalat, Ketchup und Mayo', prices: one(5), allergens: ['a', 'c', 'f'] },
+    ],
+  },
+  {
+    name: 'Frühstücks-Menüs',
+    slug: 'fruehstuecks-menues',
+    subtitle: 'Mit Çay oder Filterkaffee (0,2 l) und Weichkäse, Oliven, Tomaten & Gurken',
+    menu: 'breakfast',
+    items: [
+      { name: 'Käse Toast Menü', prices: one(7.5), allergens: ['a', 'f'], badges: VEG },
+      { name: 'Sucuk Toast Menü', prices: one(9), allergens: ['a', 'f'], additives: SUCUK_ADD },
+      { name: 'Ayvalık Toast Menü', prices: one(9.9), allergens: ['a', 'c', 'f'] },
+    ],
+  },
+  {
+    name: 'Heiße Getränke',
+    slug: 'heisse-getraenke',
+    subtitle: 'Çay, Türk Kahvesi & Kaffeespezialitäten – auch to go',
+    menu: 'breakfast',
+    image: 'kaffee.jpg',
+    items: [
+      { name: 'Çay – türkischer Tee', prices: kg(1, 1.5) },
+      { name: 'Beuteltee', description: 'Verschiedene Sorten', prices: one(1.5) },
+      { name: 'Türk Kahvesi', description: 'Türkischer Mokka', prices: [{ price: 2 }, { label: 'to go', price: 1.5 }], additives: ['6'] },
+      { name: 'Türk Kahvesi „Kumda“', description: 'Traditionell im heißen Sand zubereitet', prices: one(2.5), additives: ['6'], image: 'mokka.jpg', featured: true },
+      { name: 'Espresso', prices: [{ price: 1.5 }, { label: 'to go', price: 1 }], additives: ['6'] },
+      { name: 'Filterkaffee', prices: [{ price: 1.5 }, { label: 'to go', price: 1 }], additives: ['6'] },
+      { name: 'Café Crema', prices: one(1.7), additives: ['6'] },
+      { name: 'Milchkaffee', prices: one(1.9), allergens: ['f'], additives: ['6'] },
+      { name: 'Cappuccino', prices: one(1.9), allergens: ['f'], additives: ['6'], image: 'kaffee.jpg' },
+      { name: 'Latte Macchiato', prices: one(2.3), allergens: ['f'], additives: ['6'] },
+      { name: 'Heiße Schokolade', prices: [{ price: 2 }, { label: 'mit Sahne', price: 2.3 }], allergens: ['f'] },
+    ],
+  },
+]
+
+export const aboutText = `Ahmet Kendir, geboren 1964 in Giresun, kam in den 80er-Jahren als Gastarbeiter nach Deutschland und baute in Bremen-Tenever seine ersten Gastronomiebetriebe auf. Nach vielen Jahren Erfahrung gründete er 2004 „Sultan Ahmet“ – heute führt seine Familie das Geschäft mit derselben Leidenschaft weiter.
+
+Uns findest du direkt am Schweizer Eck, neben der Haltestelle der Linie 1 und der Buslinien 25 und 37. Ob an einem unserer 30 Sitzplätze im orientalisch eingerichteten Gastraum oder zum Mitnehmen: Döner, Köfte und Burger machen wir mit frischen Zutaten und viel Liebe – vieles davon hausgemacht.`
+
+export const features = [
+  { icon: 'halal', title: '100 % Helal', text: 'Wir garantieren mit unserem Namen, dass alle Produkte helal sind.' },
+  { icon: 'breakfast', title: 'Frühstück ab 8:30', text: 'Türkisches Frühstück, Toasts, hausgemachte Suppen und frischer Çay.' },
+  { icon: 'seats', title: '30 Sitzplätze', text: 'Gemütlich essen im Gastraum mit orientalischem Flair – oder alles zum Mitnehmen.' },
+  { icon: 'wifi', title: 'Kostenloses WLAN', text: 'Kurz die Mails checken, während der Döner gebaut wird.' },
+  { icon: 'price', title: 'Faire Preise', text: 'Frische Zutaten und große Portionen zu ehrlichen Preisen.' },
+  { icon: 'tram', title: 'Direkt an der Haltestelle', text: 'Schweizer Eck – Straßenbahn 1, Bus 25 und 37.' },
+]

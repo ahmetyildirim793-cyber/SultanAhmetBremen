@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    image: sultan-ahmet:latest
+    container_name: sultan-ahmet
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: file:/app/data/sultan.db
+      MEDIA_DIR: /app/media
+    ports:
+      # nur lokal erreichbar – CloudPanel (nginx) macht TLS & Reverse Proxy
+      - "127.0.0.1:3020:3000"
+    volumes:
+      - sultan_data:/app/data
+      - sultan_media:/app/media
+
+volumes:
+  sultan_data:
+  sultan_media:

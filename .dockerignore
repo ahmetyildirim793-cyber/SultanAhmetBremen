@@ -1,0 +1,11 @@
+node_modules
+.next
+data
+media
+.env
+.env.*
+!.env.example
+.git
+.vscode
+*.log
+
