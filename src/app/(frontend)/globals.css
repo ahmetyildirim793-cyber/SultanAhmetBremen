@@ -848,14 +848,21 @@ p {
 .gallery {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 16px;
+  gap: 28px;
+}
+/* Passepartout-Rahmen: cremefarbener Rand + feine Goldlinie, wirkt auf hellem und dunklem Grund */
+.gallery-item {
+  padding: 10px;
+  background: var(--cream-50);
+  border: 1px solid rgba(210, 162, 76, 0.55);
+  border-radius: calc(var(--radius) + 8px);
+  box-shadow: 0 0 0 5px var(--cream-50), 0 0 0 6px rgba(210, 162, 76, 0.35), 0 28px 56px -22px rgba(20, 12, 8, 0.6);
 }
 .gallery img {
   width: 100%;
-  height: 340px;
+  height: 320px;
   object-fit: cover;
   border-radius: var(--radius);
-  box-shadow: 0 24px 48px -20px rgba(20, 12, 8, 0.55);
 }
 
 /* Galerie ragt in den dunklen „Besuch uns“-Bereich – weicher Übergang statt harter Kante */
@@ -1777,12 +1784,16 @@ a.contact-line:hover strong {
     grid-template-columns: 1fr 1fr;
   }
   .gallery img {
-    height: 220px;
+    height: 200px;
+  }
+  .gallery-item {
+    padding: 6px;
+    box-shadow: 0 0 0 3px var(--cream-50), 0 0 0 4px rgba(210, 162, 76, 0.35), 0 20px 40px -18px rgba(20, 12, 8, 0.6);
   }
   :root {
     --gallery-overlap: 110px;
   }
-  .gallery img:first-child {
+  .gallery-item:first-child {
     grid-column: span 2;
   }
   .menu-section {

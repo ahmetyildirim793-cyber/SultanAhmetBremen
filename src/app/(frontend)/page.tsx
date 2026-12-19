@@ -198,8 +198,10 @@ export default async function HomePage() {
           <div className="container gallery-wrap">
             <div className="gallery">
               {gallery.slice(0, 3).map((g, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={g} alt="" loading="lazy" />
+                <div className="gallery-item" key={i}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={g} alt="" loading="lazy" />
+                </div>
               ))}
             </div>
           </div>
