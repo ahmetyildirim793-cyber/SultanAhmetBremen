@@ -151,7 +151,7 @@ export interface MenuCategory {
   slug: string;
   note?: string | null;
   image?: (number | null) | Media;
-  layout?: ('list' | 'compact') | null;
+  layout?: ('list' | 'compact' | 'table') | null;
   active?: boolean | null;
   items?: {
     docs?: (number | MenuItem)[];
@@ -223,6 +223,10 @@ export interface MenuItem {
   name: string;
   category: number | MenuCategory;
   description?: string | null;
+  /**
+   * Optional – wird in der Getränketabelle als eigene Spalte gezeigt.
+   */
+  size?: string | null;
   /**
    * Ein Preis ohne Bezeichnung – oder mehrere Varianten wie „klein“ / „groß“ bzw. „0,33 l“ / „0,5 l“.
    */
@@ -394,6 +398,7 @@ export interface MenuItemsSelect<T extends boolean = true> {
   name?: T;
   category?: T;
   description?: T;
+  size?: T;
   prices?:
     | T
     | {

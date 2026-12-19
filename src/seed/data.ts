@@ -12,6 +12,7 @@ export type SeedItem = {
   image?: string
   featured?: boolean
   choices?: string[]
+  size?: string
 }
 export type SeedCategory = {
   name: string
@@ -20,7 +21,7 @@ export type SeedCategory = {
   note?: string
   menu: 'main' | 'breakfast'
   image?: string
-  layout?: 'list' | 'compact'
+  layout?: 'list' | 'compact' | 'table'
   items: SeedItem[]
 }
 
@@ -227,18 +228,18 @@ export const categories: SeedCategory[] = [
     slug: 'getraenke',
     subtitle: 'Inkl. 0,25 € Pfand',
     menu: 'main',
-    layout: 'compact',
+    layout: 'table',
     items: [
       {
         name: 'Softdrinks',
         prices: [{ label: '0,33 l', price: 2 }, { label: '0,5 l', price: 2.5 }, { label: '1,0 l', price: 2.9 }],
         choices: ['Coca-Cola', 'Coca-Cola Zero', 'Fanta Orange', 'Fanta Exotic', 'Sprite', 'Uludağ Gazoz'],
       },
-      { name: 'Ayran', description: '0,25 l', prices: one(1.5), allergens: ['f'] },
-      { name: 'Mineralwasser', description: 'Vilsa · 0,5 l', prices: one(2) },
-      { name: 'Apfelschorle', description: 'Vilsa · 0,5 l', prices: one(2) },
-      { name: 'Ice Tea', description: '0,5 l', prices: one(2) },
-      { name: 'Capri-Sun', description: '0,2 l', prices: one(0.7), choices: ['Orange', 'Kirsche'] },
+      { name: 'Ayran', size: '0,25 l', prices: one(1.5), allergens: ['f'] },
+      { name: 'Mineralwasser', description: 'Vilsa', size: '0,5 l', prices: one(2) },
+      { name: 'Apfelschorle', description: 'Vilsa', size: '0,5 l', prices: one(2) },
+      { name: 'Ice Tea', size: '0,5 l', prices: one(2) },
+      { name: 'Capri-Sun', size: '0,2 l', prices: one(0.7), choices: ['Orange', 'Kirsche'] },
     ],
   },
 

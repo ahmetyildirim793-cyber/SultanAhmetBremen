@@ -1323,6 +1323,121 @@ a.contact-line:hover strong {
   color: var(--ink-soft);
 }
 
+/* Getränke als Tabellen */
+.drink-tables {
+  display: grid;
+  gap: 40px;
+}
+.drink-title {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.drink-title .codes {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.drink-note {
+  margin: -6px 0 14px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.table-card {
+  border: 1px solid var(--cream-200);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 0 var(--cream-200);
+}
+.drink-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.drink-table thead th {
+  background: var(--cream-100);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: left;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--cream-200);
+}
+.drink-table thead th.unit {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 13px;
+}
+.drink-table tbody th,
+.drink-table tbody td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--cream-200);
+  vertical-align: middle;
+}
+.drink-table tbody tr:last-child th,
+.drink-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.drink-table tbody tr:nth-child(even) {
+  background: var(--cream-50);
+}
+.drink-table tbody th {
+  text-align: left;
+  font-weight: 700;
+  font-size: 17px;
+}
+.drink-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.drink-table td.num {
+  font-size: 17px;
+}
+.drink-table td.price {
+  font-weight: 800;
+}
+.drink-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.drink-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.drink-price {
+  display: block;
+}
+.drink-price small {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-right: 8px;
+}
+@media (max-width: 560px) {
+  .drink-table thead th,
+  .drink-table tbody th,
+  .drink-table tbody td {
+    padding: 12px 12px;
+  }
+  .drink-table tbody th,
+  .drink-table td.num {
+    font-size: 15px;
+  }
+}
+
 /* Kompakte, zweispaltige Liste (Getränke, Extras) */
 .inline-desc {
   font-size: 14px;

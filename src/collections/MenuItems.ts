@@ -37,6 +37,12 @@ export const MenuItems: CollectionConfig = {
       admin: { placeholder: 'z. B. mit Salat und Sauce' },
     },
     {
+      name: 'size',
+      type: 'text',
+      label: 'Füllmenge / Größe',
+      admin: { placeholder: 'z. B. 0,5 l', description: 'Optional – wird in der Getränketabelle als eigene Spalte gezeigt.' },
+    },
+    {
       name: 'prices',
       type: 'array',
       label: 'Preise',

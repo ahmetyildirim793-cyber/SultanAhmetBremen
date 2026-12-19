@@ -96,6 +96,7 @@ export async function seed(payload: Payload): Promise<void> {
         data: {
           name: item.name,
           description: item.description,
+          size: item.size,
           category: category.id,
           prices: item.prices.map((pr) => ({ label: pr.label, price: pr.price })),
           allergens: (item.allergens || []) as never,

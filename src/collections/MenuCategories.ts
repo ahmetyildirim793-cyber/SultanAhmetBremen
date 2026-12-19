@@ -64,7 +64,8 @@ export const MenuCategories: CollectionConfig = {
       defaultValue: 'list',
       options: [
         { label: 'Liste (Standard)', value: 'list' },
-        { label: 'Kompakt, zweispaltig (Getränke, Extras)', value: 'compact' },
+        { label: 'Kompakt, zweispaltig (Extras, Saucen)', value: 'compact' },
+        { label: 'Tabelle (Getränke)', value: 'table' },
       ],
       admin: { position: 'sidebar' },
     },

@@ -7,6 +7,7 @@ export type BoardItem = {
   id: number
   name: string
   description?: string | null
+  size?: string | null
   prices: { label?: string | null; price: number }[]
   allergens: string[]
   additives: string[]
@@ -20,7 +21,7 @@ export type BoardCategory = {
   subtitle?: string | null
   note?: string | null
   image?: string
-  layout: 'list' | 'compact'
+  layout: 'list' | 'compact' | 'table'
   items: BoardItem[]
 }
 
@@ -131,6 +132,9 @@ export function MenuBoard({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {c.image && <img src={c.image} alt="" loading="lazy" />}
             </header>
+            {c.layout === 'table' ? (
+              <DrinkTables category={c} codeTitle={codeTitle} />
+            ) : (
             <ul className={'menu-list' + (c.layout === 'compact' ? ' compact' : '')}>
               {c.items.map((i) => {
                 const compact = c.layout === 'compact'
@@ -194,9 +198,110 @@ export function MenuBoard({
                 )
               })}
             </ul>
+            )}
           </section>
         ))}
       </div>
     </>
+  )
+}
+
+function DrinkTables({ category, codeTitle }: { category: BoardCategory; codeTitle: (i: BoardItem) => string }) {
+  // Getränke mit Sorten UND mehreren Größen → Preis-Matrix (Sorte × Größe)
+  const matrix = category.items.filter((i) => i.prices.length > 1 && i.choices.length > 0)
+  const rest = category.items.filter((i) => !matrix.includes(i))
+  const showSize = rest.some((i) => i.size)
+
+  const codes = (i: BoardItem) =>
+    i.allergens.length > 0 || i.additives.length > 0 ? (
+      <abbr className="codes" title={codeTitle(i)}>
+        {[...i.allergens, ...i.additives].join(',')}
+      </abbr>
+    ) : null
+
+  return (
+    <div className="drink-tables">
+      {matrix.map((i) => (
+        <div className="drink-block" key={i.id}>
+          <h3 className="drink-title">
+            {i.name} {codes(i)}
+          </h3>
+          {i.description && <p className="drink-note">{i.description}</p>}
+          <div className="table-card">
+            <table className="drink-table">
+              <thead>
+                <tr>
+                  <th scope="col">Sorte</th>
+                  {i.prices.map((p, k) => (
+                    <th scope="col" className="num unit" key={k}>
+                      {p.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {i.choices.map((ch) => (
+                  <tr key={ch}>
+                    <th scope="row">{ch}</th>
+                    {i.prices.map((p, k) => (
+                      <td className="num" key={k}>
+                        {fmt.format(p.price)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+
+      {rest.length > 0 && (
+        <div className="drink-block">
+          <h3 className="drink-title">{matrix.length > 0 ? `Weitere ${category.name}` : category.name}</h3>
+          <div className="table-card">
+            <table className="drink-table">
+              <thead>
+                <tr>
+                  <th scope="col">Getränk</th>
+                  {showSize && (
+                    <th scope="col" className="num">
+                      Größe
+                    </th>
+                  )}
+                  <th scope="col" className="num">
+                    Preis
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rest.map((i) => {
+                  const sub = [i.description, i.choices.join(' · ')].filter(Boolean).join(' · ')
+                  return (
+                    <tr key={i.id}>
+                      <th scope="row">
+                        <span className="drink-name">
+                          {i.name} {codes(i)}
+                        </span>
+                        {sub && <span className="drink-sub">{sub}</span>}
+                      </th>
+                      {showSize && <td className="num unit">{i.size}</td>}
+                      <td className="num price">
+                        {i.prices.map((p, k) => (
+                          <span key={k} className="drink-price">
+                            {p.label && <small>{p.label}</small>}
+                            {fmt.format(p.price)}
+                          </span>
+                        ))}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }

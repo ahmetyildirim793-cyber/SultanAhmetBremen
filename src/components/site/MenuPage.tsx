@@ -16,11 +16,12 @@ export async function MenuPage({ menu }: { menu: 'main' | 'breakfast' }) {
     subtitle: c.subtitle,
     note: c.note,
     image: mediaUrl(c.image, 'card'),
-    layout: c.layout === 'compact' ? 'compact' : 'list',
+    layout: c.layout === 'compact' || c.layout === 'table' ? c.layout : 'list',
     items: c.menuItems.map((i) => ({
       id: i.id,
       name: i.name,
       description: i.description,
+      size: i.size,
       prices: (i.prices || []).map((p) => ({ label: p.label, price: p.price })),
       allergens: (i.allergens || []) as string[],
       additives: (i.additives || []) as string[],
