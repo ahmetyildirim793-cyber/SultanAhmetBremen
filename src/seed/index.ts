@@ -168,7 +168,8 @@ export async function seed(payload: Payload): Promise<void> {
         p('Sultan Ahmet\nInhaber: Yunus Kendir\nSankt-Gotthard-Straße 8A\n28325 Bremen'),
         h('Kontakt'),
         p('Telefon: 0421 42 30 99\nE-Mail: info@sultan-ahmet.de'),
-        // Umsatzsteuer-ID nur ergänzen, falls vorhanden (Format DE + 9 Ziffern) – Steuernummer gehört nicht ins Impressum
+        h('Umsatzsteuer-ID'),
+        p('Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE 314236444'),
         h('Verbraucherstreitbeilegung'),
         p('Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.'),
         h('Bildnachweise'),
