@@ -70,7 +70,7 @@ export default async function HomePage() {
 
       {/* ---------- Vorteile ---------- */}
       {home.features && home.features.length > 0 && (
-        <section className="features on-dark patterned" aria-label="Unser Service" style={{ position: 'relative' }}>
+        <section className="features on-dark" aria-label="Unser Service">
           <div className="container features-grid">
             {home.features.map((f, i) => (
               <div className="feature" key={i}>
