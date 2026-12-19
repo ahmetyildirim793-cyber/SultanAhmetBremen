@@ -232,7 +232,7 @@ export const categories: SeedCategory[] = [
       {
         name: 'Softdrinks',
         prices: [{ label: '0,33 l', price: 2 }, { label: '0,5 l', price: 2.5 }, { label: '1,0 l', price: 2.9 }],
-        choices: ['Coca-Cola', 'Coca-Cola Zero', 'Fanta', 'Sprite', 'Uludağ Gazoz'],
+        choices: ['Coca-Cola', 'Coca-Cola Zero', 'Fanta Orange', 'Fanta Exotic', 'Sprite', 'Uludağ Gazoz'],
       },
       { name: 'Ayran', description: '0,25 l', prices: one(1.5), allergens: ['f'] },
       { name: 'Mineralwasser', description: 'Vilsa · 0,5 l', prices: one(2) },
