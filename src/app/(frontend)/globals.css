@@ -855,6 +855,24 @@ p {
   height: 340px;
   object-fit: cover;
   border-radius: var(--radius);
+  box-shadow: 0 24px 48px -20px rgba(20, 12, 8, 0.55);
+}
+
+/* Galerie ragt in den dunklen „Besuch uns“-Bereich – weicher Übergang statt harter Kante */
+:root {
+  --gallery-overlap: 170px;
+}
+.gallery-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(56px, 8vw, 96px);
+  margin-bottom: calc(-1 * var(--gallery-overlap));
+}
+.section.has-gallery {
+  padding-bottom: 0;
+}
+.section.has-gallery + .section {
+  padding-top: calc(var(--gallery-overlap) + clamp(56px, 8vw, 96px));
 }
 
 /* ---------- Besuch / Anfahrt ---------- */
@@ -1645,6 +1663,9 @@ a.contact-line:hover strong {
   }
   .gallery img {
     height: 220px;
+  }
+  :root {
+    --gallery-overlap: 110px;
   }
   .gallery img:first-child {
     grid-column: span 2;

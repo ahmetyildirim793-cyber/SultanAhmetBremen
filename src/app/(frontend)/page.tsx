@@ -161,7 +161,7 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- Über uns ---------- */}
-      <section className="section" id="ueber-uns">
+      <section className={'section' + (gallery.length > 1 ? ' has-gallery' : '')} id="ueber-uns">
         <div className="container split reverse">
           <figure className="split-media framed portrait" style={{ margin: 0, width: '100%', maxWidth: 460, justifySelf: 'center', position: 'relative', zIndex: 0 }}>
             <div className="frame">
@@ -195,7 +195,7 @@ export default async function HomePage() {
           </div>
         </div>
         {gallery.length > 1 && (
-          <div className="container" style={{ marginTop: 'clamp(56px, 8vw, 96px)' }}>
+          <div className="container gallery-wrap">
             <div className="gallery">
               {gallery.slice(0, 3).map((g, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
