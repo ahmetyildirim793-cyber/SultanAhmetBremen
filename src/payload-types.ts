@@ -151,6 +151,7 @@ export interface MenuCategory {
   slug: string;
   note?: string | null;
   image?: (number | null) | Media;
+  layout?: ('list' | 'compact') | null;
   active?: boolean | null;
   items?: {
     docs?: (number | MenuItem)[];
@@ -230,6 +231,15 @@ export interface MenuItem {
     price: number;
     id?: string | null;
   }[];
+  /**
+   * Optional – z. B. Getränkesorten (Coca-Cola, Fanta …). Wird als kleine Liste unter dem Namen angezeigt.
+   */
+  choices?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
   allergens?: ('a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' | 'k' | 'l' | 'm' | 'n')[] | null;
   additives?: ('1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12')[] | null;
   /**
@@ -369,6 +379,7 @@ export interface MenuCategoriesSelect<T extends boolean = true> {
   slug?: T;
   note?: T;
   image?: T;
+  layout?: T;
   active?: T;
   items?: T;
   updatedAt?: T;
@@ -388,6 +399,12 @@ export interface MenuItemsSelect<T extends boolean = true> {
     | {
         label?: T;
         price?: T;
+        id?: T;
+      };
+  choices?:
+    | T
+    | {
+        label?: T;
         id?: T;
       };
   allergens?: T;

@@ -1254,11 +1254,86 @@ a.contact-line:hover strong {
   font-size: 16px;
 }
 .prices .variant small {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--ink-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+}
+
+/* Sorten (z. B. Getränke) */
+.choices {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.choices li {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--cream-100);
+  border: 1px solid var(--cream-200);
+  color: var(--ink);
+}
+
+/* Größen als Preis-Kacheln (ab 3 Varianten) */
+.size-pills {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.size-pills span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--cream-300);
+  background: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.size-pills small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Kompakte, zweispaltige Liste (Getränke, Extras) */
+.inline-desc {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.menu-list.compact {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+}
+.menu-list.compact .menu-item {
+  padding: 15px 0;
+  border-bottom: 0;
+  border-top: 1px dashed var(--cream-300);
+  grid-template-rows: auto;
+}
+.menu-list.compact .menu-item:nth-child(-n + 2) {
+  border-top: 0;
+}
+.menu-list.compact .menu-item.has-sizes {
+  grid-column: 1 / -1;
+  padding-bottom: 20px;
+}
+.menu-list.compact .menu-item.has-sizes + .menu-item,
+.menu-list.compact .menu-item.has-sizes + .menu-item + .menu-item {
+  border-top: 1px dashed var(--cream-300);
+}
+.menu-list.compact .menu-item h3 {
+  font-size: 17px;
 }
 .menu-empty {
   text-align: center;
@@ -1584,6 +1659,12 @@ a.contact-line:hover strong {
   }
   .menu-section-head img {
     display: none;
+  }
+  .menu-list.compact {
+    grid-template-columns: 1fr;
+  }
+  .menu-list.compact .menu-item:nth-child(2) {
+    border-top: 1px dashed var(--cream-300);
   }
   .menu-search input {
     width: 44px;

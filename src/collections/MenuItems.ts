@@ -70,6 +70,17 @@ export const MenuItems: CollectionConfig = {
       ],
     },
     {
+      name: 'choices',
+      type: 'array',
+      label: 'Sorten / Auswahl',
+      labels: { singular: 'Sorte', plural: 'Sorten' },
+      admin: {
+        description: 'Optional – z. B. Getränkesorten (Coca-Cola, Fanta …). Wird als kleine Liste unter dem Namen angezeigt.',
+        initCollapsed: true,
+      },
+      fields: [{ name: 'label', type: 'text', label: 'Bezeichnung', required: true }],
+    },
+    {
       type: 'collapsible',
       label: 'Allergene & Zusatzstoffe',
       admin: { initCollapsed: true },

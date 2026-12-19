@@ -11,6 +11,7 @@ export type BoardItem = {
   allergens: string[]
   additives: string[]
   badges: string[]
+  choices: string[]
 }
 export type BoardCategory = {
   id: number
@@ -19,6 +20,7 @@ export type BoardCategory = {
   subtitle?: string | null
   note?: string | null
   image?: string
+  layout: 'list' | 'compact'
   items: BoardItem[]
 }
 
@@ -129,44 +131,68 @@ export function MenuBoard({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {c.image && <img src={c.image} alt="" loading="lazy" />}
             </header>
-            <ul className="menu-list">
-              {c.items.map((i) => (
-                <li key={i.id} className="menu-item no-thumb">
-                  <div className="menu-item-title">
-                    <h3>{i.name}</h3>
-                    {(i.allergens.length > 0 || i.additives.length > 0) && (
-                      <abbr className="codes" title={codeTitle(i)}>
-                        {[...i.allergens, ...i.additives].join(',')}
-                      </abbr>
-                    )}
-                    {i.badges.length > 0 && (
-                      <span className="badges">
-                        {i.badges.map((b) =>
-                          BADGE[b] ? (
-                            <span key={b} className={`badge badge-${b}`}>
-                              <Icon name={BADGE[b].icon} />
-                              {BADGE[b].label}
-                            </span>
-                          ) : null,
-                        )}
-                      </span>
-                    )}
-                  </div>
-                  <div className="prices">
-                    {i.prices.length === 1 && !i.prices[0].label ? (
-                      <span>{fmt.format(i.prices[0].price)}</span>
-                    ) : (
-                      i.prices.map((p, k) => (
-                        <span className="variant" key={k}>
-                          {p.label && <small>{p.label}</small>}
-                          {fmt.format(p.price)}
+            <ul className={'menu-list' + (c.layout === 'compact' ? ' compact' : '')}>
+              {c.items.map((i) => {
+                const compact = c.layout === 'compact'
+                const sizes = i.prices.length > 2
+                return (
+                  <li key={i.id} className={'menu-item no-thumb' + (sizes ? ' has-sizes' : '')}>
+                    <div className="menu-item-title">
+                      <h3>{i.name}</h3>
+                      {compact && i.description && <span className="inline-desc">{i.description}</span>}
+                      {(i.allergens.length > 0 || i.additives.length > 0) && (
+                        <abbr className="codes" title={codeTitle(i)}>
+                          {[...i.allergens, ...i.additives].join(',')}
+                        </abbr>
+                      )}
+                      {i.badges.length > 0 && (
+                        <span className="badges">
+                          {i.badges.map((b) =>
+                            BADGE[b] ? (
+                              <span key={b} className={`badge badge-${b}`}>
+                                <Icon name={BADGE[b].icon} />
+                                {BADGE[b].label}
+                              </span>
+                            ) : null,
+                          )}
                         </span>
-                      ))
+                      )}
+                    </div>
+                    {!sizes && (
+                      <div className="prices">
+                        {i.prices.length === 1 && !i.prices[0].label ? (
+                          <span>{fmt.format(i.prices[0].price)}</span>
+                        ) : (
+                          i.prices.map((p, k) => (
+                            <span className="variant" key={k}>
+                              {p.label && <small>{p.label}</small>}
+                              {fmt.format(p.price)}
+                            </span>
+                          ))
+                        )}
+                      </div>
                     )}
-                  </div>
-                  {i.description && <p className="menu-item-desc">{i.description}</p>}
-                </li>
-              ))}
+                    {!compact && i.description && <p className="menu-item-desc">{i.description}</p>}
+                    {i.choices.length > 0 && (
+                      <ul className="choices" aria-label="Sorten">
+                        {i.choices.map((ch) => (
+                          <li key={ch}>{ch}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {sizes && (
+                      <div className="size-pills">
+                        {i.prices.map((p, k) => (
+                          <span key={k}>
+                            {p.label && <small>{p.label}</small>}
+                            {fmt.format(p.price)}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </section>
         ))}

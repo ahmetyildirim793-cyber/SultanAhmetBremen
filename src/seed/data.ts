@@ -11,6 +11,7 @@ export type SeedItem = {
   badges?: string[]
   image?: string
   featured?: boolean
+  choices?: string[]
 }
 export type SeedCategory = {
   name: string
@@ -19,6 +20,7 @@ export type SeedCategory = {
   note?: string
   menu: 'main' | 'breakfast'
   image?: string
+  layout?: 'list' | 'compact'
   items: SeedItem[]
 }
 
@@ -202,6 +204,7 @@ export const categories: SeedCategory[] = [
     name: 'Extras & Saucen',
     slug: 'extras',
     menu: 'main',
+    layout: 'compact',
     items: [
       { name: 'Weichkäse', prices: one(1), allergens: ['f'] },
       { name: 'Ei', prices: one(1), allergens: ['c'] },
@@ -224,13 +227,18 @@ export const categories: SeedCategory[] = [
     slug: 'getraenke',
     subtitle: 'Inkl. 0,25 € Pfand',
     menu: 'main',
+    layout: 'compact',
     items: [
-      { name: 'Softdrinks', description: 'Verschiedene Sorten', prices: [{ label: '0,33 l', price: 2 }, { label: '0,5 l', price: 2.5 }, { label: '1,0 l', price: 2.9 }] },
-      { name: 'Ayran', description: '0,25 l', prices: one(1.5) },
-      { name: 'Capri-Sun', prices: one(0.7) },
-      { name: 'Mineralwasser', description: '0,5 l', prices: one(2) },
+      {
+        name: 'Softdrinks',
+        prices: [{ label: '0,33 l', price: 2 }, { label: '0,5 l', price: 2.5 }, { label: '1,0 l', price: 2.9 }],
+        choices: ['Coca-Cola', 'Coca-Cola Zero', 'Fanta', 'Sprite', 'Uludağ Gazoz'],
+      },
+      { name: 'Ayran', description: '0,25 l', prices: one(1.5), allergens: ['f'] },
+      { name: 'Mineralwasser', description: 'Vilsa · 0,5 l', prices: one(2) },
       { name: 'Apfelschorle', description: '0,5 l', prices: one(2) },
       { name: 'Ice Tea', description: '0,5 l', prices: one(2) },
+      { name: 'Capri-Sun', prices: one(0.7) },
     ],
   },
 
@@ -294,6 +302,7 @@ export const categories: SeedCategory[] = [
     slug: 'heisse-getraenke',
     subtitle: 'Çay, Türk Kahvesi & Kaffeespezialitäten – auch to go',
     menu: 'breakfast',
+    layout: 'compact',
     image: 'kaffee.jpg',
     items: [
       { name: 'Çay – türkischer Tee', prices: kg(1, 1.5) },

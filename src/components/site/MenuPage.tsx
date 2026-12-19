@@ -16,6 +16,7 @@ export async function MenuPage({ menu }: { menu: 'main' | 'breakfast' }) {
     subtitle: c.subtitle,
     note: c.note,
     image: mediaUrl(c.image, 'card'),
+    layout: c.layout === 'compact' ? 'compact' : 'list',
     items: c.menuItems.map((i) => ({
       id: i.id,
       name: i.name,
@@ -24,6 +25,7 @@ export async function MenuPage({ menu }: { menu: 'main' | 'breakfast' }) {
       allergens: (i.allergens || []) as string[],
       additives: (i.additives || []) as string[],
       badges: (i.badges || []) as string[],
+      choices: (i.choices || []).map((c) => c.label),
     })),
   }))
 

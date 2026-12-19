@@ -58,6 +58,17 @@ export const MenuCategories: CollectionConfig = {
     },
     { name: 'image', type: 'upload', relationTo: 'media', label: 'Kategoriebild' },
     {
+      name: 'layout',
+      type: 'select',
+      label: 'Darstellung',
+      defaultValue: 'list',
+      options: [
+        { label: 'Liste (Standard)', value: 'list' },
+        { label: 'Kompakt, zweispaltig (Getränke, Extras)', value: 'compact' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    {
       name: 'active',
       type: 'checkbox',
       label: 'Auf der Website anzeigen',

@@ -86,6 +86,7 @@ export async function seed(payload: Payload): Promise<void> {
         note: cat.note,
         menu: cat.menu,
         image: img(cat.image),
+        layout: cat.layout || 'list',
         active: true,
       },
     })
@@ -101,6 +102,7 @@ export async function seed(payload: Payload): Promise<void> {
           additives: (item.additives || []) as never,
           badges: (item.badges || []) as never,
           image: img(item.image),
+          choices: (item.choices || []).map((label) => ({ label })),
           featured: !!item.featured,
           available: true,
         },
