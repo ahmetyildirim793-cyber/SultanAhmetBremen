@@ -119,14 +119,15 @@ export const SiteSettings: GlobalConfig = {
           label: 'Hinweise',
           fields: [
             {
-              name: 'announcement',
-              type: 'group',
-              label: 'Hinweisleiste oben',
-              admin: { description: 'z. B. Betriebsurlaub, neue Gerichte, Feiertagszeiten.' },
-              fields: [
-                { name: 'active', type: 'checkbox', label: 'Anzeigen', defaultValue: false },
-                { name: 'text', type: 'text', label: 'Text' },
-              ],
+              name: 'tickerMessages',
+              type: 'array',
+              label: 'Laufband – aktuelle Infos',
+              labels: { singular: 'Meldung', plural: 'Meldungen' },
+              admin: {
+                description:
+                  'Läuft auf der Startseite oben durchs Bild (auf Unterseiten unter der Navigation). Keine Meldung eingetragen = kein Laufband. Beispiele: „Heute Ruhetag“, „Neu: Iskender am Wochenende“.',
+              },
+              fields: [{ name: 'text', type: 'text', label: 'Text', required: true, maxLength: 160 }],
             },
             {
               name: 'halalNote',

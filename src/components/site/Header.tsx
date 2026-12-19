@@ -13,7 +13,7 @@ const NAV = [
   { href: '/kontakt', label: 'Kontakt' },
 ]
 
-export function Header({ phone, telHref, hasAnnouncement }: { phone: string; telHref: string; hasAnnouncement: boolean }) {
+export function Header({ phone, telHref }: { phone: string; telHref: string }) {
   const pathname = usePathname()
   const overlay = pathname === '/'
   const [scrolled, setScrolled] = useState(false)
@@ -36,7 +36,7 @@ export function Header({ phone, telHref, hasAnnouncement }: { phone: string; tel
 
   const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname === href)
 
-  const cls = ['site-header', overlay && 'is-overlay', scrolled && 'is-scrolled', hasAnnouncement && 'has-announcement']
+  const cls = ['site-header', overlay && 'is-overlay', scrolled && 'is-scrolled']
     .filter(Boolean)
     .join(' ')
 

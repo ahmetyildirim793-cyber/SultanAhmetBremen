@@ -5,6 +5,7 @@ import { euro, mapsHref, telHref } from '@/lib/format'
 import type { HoursRow } from '@/lib/hours'
 import { Icon } from '@/components/site/Icon'
 import { OpenStatus } from '@/components/site/OpenStatus'
+import { NewsTicker } from '@/components/site/NewsTicker'
 import { HoursTable } from '@/components/site/HoursTable'
 
 export const dynamic = 'force-dynamic'
@@ -20,6 +21,7 @@ export default async function HomePage() {
   const [t1, ...tRest] = title.split(',')
   const gallery = (home.gallery || []).map((g) => mediaUrl(g, 'card')).filter(Boolean) as string[]
   const visitImg = mediaUrl(home.visitImage, 'card')
+  const ticker = (s.tickerMessages || []).map((m) => m.text?.trim()).filter(Boolean) as string[]
 
   return (
     <>
@@ -30,6 +32,7 @@ export default async function HomePage() {
           <img src={heroImg} alt="" fetchPriority="high" />
         </div>
         <div className="container hero-content">
+          {ticker.length > 0 && <NewsTicker messages={ticker} />}
           <div className="hero-text">
             <OpenStatus hours={hours} />
             {home.heroKicker && (

@@ -135,7 +135,7 @@ export async function seed(payload: Payload): Promise<void> {
       hoursNote: 'An Feiertagen Frühstück von 10 bis 13 Uhr. Speisen solange der Vorrat reicht.',
       halalNote: 'Wir versichern, dass all unsere Produkte helal sind. Dafür stehen wir mit unserem Namen.',
       menuFootnote: 'Alle Preise in Euro inkl. MwSt. Vorbestellungen gerne telefonisch.',
-      announcement: { active: false, text: '' },
+      tickerMessages: [],
     } as never,
   })
 

@@ -609,12 +609,14 @@ export interface SiteSetting {
     | null;
   hoursNote?: string | null;
   /**
-   * z. B. Betriebsurlaub, neue Gerichte, Feiertagszeiten.
+   * Läuft auf der Startseite oben durchs Bild (auf Unterseiten unter der Navigation). Keine Meldung eingetragen = kein Laufband. Beispiele: „Heute Ruhetag“, „Neu: Iskender am Wochenende“.
    */
-  announcement?: {
-    active?: boolean | null;
-    text?: string | null;
-  };
+  tickerMessages?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   halalNote?: string | null;
   menuFootnote?: string | null;
   updatedAt?: string | null;
@@ -723,11 +725,11 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   hoursNote?: T;
-  announcement?:
+  tickerMessages?:
     | T
     | {
-        active?: T;
         text?: T;
+        id?: T;
       };
   halalNote?: T;
   menuFootnote?: T;

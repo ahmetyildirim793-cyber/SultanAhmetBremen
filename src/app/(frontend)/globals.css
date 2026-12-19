@@ -263,16 +263,101 @@ p {
   text-underline-offset: 4px;
 }
 
-/* ---------- Hinweisleiste ---------- */
-.announcement {
+/* ---------- Laufband (aktuelle Infos) ---------- */
+.news-ticker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+}
+.news-ticker--hero {
+  margin-bottom: clamp(28px, 4vw, 48px);
+  padding: 6px 6px 6px 6px;
+  border-radius: 999px;
+  background: rgba(20, 17, 16, 0.55);
+  border: 1px solid rgba(210, 162, 76, 0.35);
+  backdrop-filter: blur(8px);
+  max-width: 880px;
+}
+.news-ticker--bar {
+  background: var(--coal-950);
+  border-bottom: 1px solid rgba(210, 162, 76, 0.25);
+  padding: 7px max(20px, calc((100vw - var(--container)) / 2));
+}
+.ticker-label {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 999px;
   background: var(--gold);
-  color: var(--coal-900);
-  text-align: center;
-  font-weight: 700;
+  color: var(--coal-950);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ticker-viewport {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker linear infinite;
+}
+.news-ticker:hover .ticker-track,
+.news-ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+.ticker-group {
+  display: flex;
+  flex: none;
+}
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 40px;
+  white-space: nowrap;
+  color: #fff;
+  font-weight: 600;
   font-size: 15px;
-  padding: 9px 16px;
-  position: relative;
-  z-index: 60;
+}
+.news-ticker--bar .ticker-item {
+  font-size: 14px;
+  color: var(--cream-100);
+}
+.ticker-sep {
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex: none;
+}
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Ohne Bewegung: Meldungen statisch und umbrechend anzeigen */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none !important;
+    width: auto;
+  }
+  .ticker-group[aria-hidden] {
+    display: none;
+  }
+  .ticker-group {
+    flex-wrap: wrap;
+    flex: 1;
+  }
+  .ticker-item {
+    white-space: normal;
+  }
 }
 
 /* ---------- Header ---------- */
@@ -292,9 +377,6 @@ p {
   right: 0;
   background: transparent;
   backdrop-filter: none;
-}
-.site-header.is-overlay.has-announcement {
-  top: 41px;
 }
 .site-header.is-overlay.is-scrolled {
   top: 0;

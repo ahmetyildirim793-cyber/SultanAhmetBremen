@@ -8,6 +8,7 @@ import { mapsHref, telHref } from '@/lib/format'
 import { Header } from '@/components/site/Header'
 import { Footer } from '@/components/site/Footer'
 import { ActionBar } from '@/components/site/ActionBar'
+import { TickerBar } from '@/components/site/NewsTicker'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,7 +32,7 @@ export const viewport: Viewport = { themeColor: '#1b1716' }
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const s = await getSettings()
   const tel = telHref(s.phone)
-  const showAnnouncement = !!(s.announcement?.active && s.announcement.text)
+  const ticker = (s.tickerMessages || []).map((m) => m.text?.trim()).filter(Boolean) as string[]
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -56,8 +57,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#inhalt" className="sr-only">
           Zum Inhalt springen
         </a>
-        {showAnnouncement && <div className="announcement">{s.announcement!.text}</div>}
-        <Header phone={s.phone} telHref={tel} hasAnnouncement={showAnnouncement} />
+        <Header phone={s.phone} telHref={tel} />
+        <TickerBar messages={ticker} />
         <main id="inhalt">{children}</main>
         <Footer s={s} />
         <ActionBar tel={tel} maps={mapsHref(s.street, s.zip, s.city, s.name)} />
