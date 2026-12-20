@@ -19,12 +19,10 @@ const RENAME_ITEMS: Record<string, string> = {
   'Café Crema': 'Café Crème',
 }
 
-/** Korrigierte Preise laut neuer Karte (nur diese – andere Preise bleiben, wie im Admin gepflegt) */
-const PRICE_FIX: Record<string, number> = { 'Sucuk Ei': 4.5 }
 
 /**
  * Daten-Migration: übernimmt die aktuelle Frühstückskarte in eine bestehende Datenbank
- * (Namen, Beschreibungen, Kennzeichnungen, korrigierte Preise). Auf einer leeren DB passiert nichts.
+ * (Namen, Beschreibungen, Kennzeichnungen). Preise bleiben unverändert. Auf einer leeren DB passiert nichts.
  */
 export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
   const breakfast = categories.filter((c) => c.menu === 'breakfast')
@@ -46,7 +44,6 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
       const newName = RENAME_ITEMS[it.name] || it.name
       const seed = cat.items.find((i) => i.name === newName)
       if (!seed) continue
-      const single = it.prices?.length === 1 && !it.prices[0].label
       await payload.update({
         collection: 'menu-items',
         id: it.id,
@@ -56,7 +53,6 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
           allergens: (seed.allergens || []) as never,
           additives: (seed.additives || []) as never,
           badges: (seed.badges || []) as never,
-          ...(PRICE_FIX[newName] !== undefined && single ? { prices: [{ price: PRICE_FIX[newName] }] } : {}),
         },
         req,
       })

@@ -276,7 +276,7 @@ export const categories: SeedCategory[] = [
     menu: 'breakfast',
     items: [
       { name: 'Rührei', description: 'Zwei Eier, Butter, Salz & Pfeffer', prices: one(3.5), allergens: ['c', 'f'], badges: VEG },
-      { name: 'Sucuk Ei', description: 'Zwei Eier mit Sucuk, Butter, Salz & Pfeffer', prices: one(4.5), allergens: ['c', 'f'], additives: SUCUK_ADD },
+      { name: 'Sucuk Ei', description: 'Zwei Eier mit Sucuk, Butter, Salz & Pfeffer', prices: one(2.5), allergens: ['c', 'f'], additives: SUCUK_ADD },
       {
         name: 'Menemen',
         description: 'Zwei Eier mit Peperoni (nicht scharf) und Tomaten, Butter, Sucuk, Salz & Pfeffer',
