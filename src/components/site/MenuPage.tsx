@@ -4,6 +4,7 @@ import { ADDITIVES, ALLERGENS } from '@/lib/constants'
 import type { HoursRow } from '@/lib/hours'
 import { MenuBoard, type BoardCategory } from './MenuBoard'
 import { OpenStatus } from './OpenStatus'
+import { KoskSign } from './KoskSign'
 
 export async function MenuPage({ menu }: { menu: 'main' | 'breakfast' }) {
   const [cats, s] = await Promise.all([getMenu(menu), getSettings()])
@@ -38,11 +39,12 @@ export async function MenuPage({ menu }: { menu: 'main' | 'breakfast' }) {
     <>
       <section className="page-hero on-dark patterned" style={{ position: 'relative' }}>
         <div className="container">
-          <span className="kicker">{breakfast ? 'Kahvaltı · täglich ab 8:30 Uhr' : 'Alles frisch & 100 % helal'}</span>
-          <h1>{breakfast ? 'Frühstückskarte' : 'Speisekarte'}</h1>
+          {breakfast && <KoskSign />}
+          <span className="kicker">{breakfast ? 'Kahvaltı · Çay · Türk Kahvesi' : 'Alles frisch & 100 % helal'}</span>
+          <h1>{breakfast ? 'Frühstück & Café' : 'Speisekarte'}</h1>
           <p>
             {breakfast
-              ? 'Türkisches Frühstück, Tostlar, Eierspeisen und Çay – der beste Start in den Tag am Schweizer Eck.'
+              ? 'Willkommen im Köşk: türkisches Frühstück, Tost, Eierspeisen, frischer Çay und Mokka aus dem heißen Sand – der beste Start in den Tag am Schweizer Eck.'
               : 'Döner, Dürüm, Köfte, Lahmacun, Pizza & mehr – zum Hieressen oder Mitnehmen. Vorbestellung unter ' + s.phone + '.'}
           </p>
           <div style={{ marginTop: 22 }}>
@@ -53,7 +55,7 @@ export async function MenuPage({ menu }: { menu: 'main' | 'breakfast' }) {
               Speisekarte
             </Link>
             <Link href="/fruehstueck" aria-current={breakfast ? 'page' : undefined}>
-              Frühstück
+              Köşk · Frühstück
             </Link>
           </div>
         </div>

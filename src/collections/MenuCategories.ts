@@ -36,7 +36,7 @@ export const MenuCategories: CollectionConfig = {
           defaultValue: 'main',
           options: [
             { label: 'Speisekarte', value: 'main' },
-            { label: 'Frühstückskarte', value: 'breakfast' },
+            { label: 'Köşk (Frühstück & Café)', value: 'breakfast' },
           ],
           admin: { width: '50%' },
         },

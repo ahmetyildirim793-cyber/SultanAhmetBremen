@@ -8,7 +8,7 @@ import { Icon } from './Icon'
 const NAV = [
   { href: '/', label: 'Start' },
   { href: '/speisekarte', label: 'Speisekarte' },
-  { href: '/fruehstueck', label: 'Frühstück' },
+  { href: '/fruehstueck', label: 'Köşk' },
   { href: '/#ueber-uns', label: 'Über uns' },
   { href: '/kontakt', label: 'Kontakt' },
 ]
@@ -49,7 +49,7 @@ export function Header({ phone, telHref }: { phone: string; telHref: string }) {
             <img src="/logo-600.png" alt="" width={86} height={52} />
             <span className="brand-text">
               <strong>Sultan Ahmet</strong>
-              <small>Döner · Grill · Frühstück</small>
+              <small>Döner · Grill · Köşk</small>
             </span>
           </Link>
           <nav className="main-nav" aria-label="Hauptnavigation">

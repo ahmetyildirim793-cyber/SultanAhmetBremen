@@ -9,6 +9,12 @@ const dirname = path.dirname(__filename)
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: '/koesk', destination: '/fruehstueck', permanent: true },
+      { source: '/kosk', destination: '/fruehstueck', permanent: true },
+    ]
+  },
   images: {
     localPatterns: [
       {
