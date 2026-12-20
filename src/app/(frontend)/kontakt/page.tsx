@@ -58,7 +58,7 @@ export default async function Page() {
               </a>
             </div>
             <HoursTable title="Speisen" rows={hours} />
-            <HoursTable title="Köşk · Frühstück" rows={(s.breakfastHours || []) as HoursRow[]} />
+            <HoursTable title="Frühstück" rows={(s.breakfastHours || []) as HoursRow[]} />
           </div>
         </div>
       </section>

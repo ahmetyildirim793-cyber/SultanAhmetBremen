@@ -6,7 +6,6 @@ import type { HoursRow } from '@/lib/hours'
 import { Icon } from '@/components/site/Icon'
 import { OpenStatus } from '@/components/site/OpenStatus'
 import { NewsTicker } from '@/components/site/NewsTicker'
-import { KoskSign } from '@/components/site/KoskSign'
 import { HoursTable } from '@/components/site/HoursTable'
 
 export const dynamic = 'force-dynamic'
@@ -140,12 +139,9 @@ export default async function HomePage() {
           <div className="split-media">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={mediaUrl(home.breakfastImage, 'card') || '/hero-doener.jpg'} alt="Türkisches Frühstück" loading="lazy" />
-            <span className="split-media-sign">
-              <KoskSign size="sm" />
-            </span>
           </div>
           <div className="split-body">
-            <span className="kicker">Köşk · Frühstück & Café</span>
+            <span className="kicker">Kahvaltı</span>
             <h2>{home.breakfastTitle}</h2>
             {home.breakfastText && <p className="lead">{home.breakfastText}</p>}
             {breakfast.length > 0 && (
@@ -161,7 +157,7 @@ export default async function HomePage() {
               </dl>
             )}
             <Link href="/fruehstueck" className="btn btn-primary">
-              Zum Köşk <Icon name="arrow" />
+              Zur Frühstückskarte <Icon name="arrow" />
             </Link>
           </div>
         </div>
@@ -244,7 +240,7 @@ export default async function HomePage() {
                 <OpenStatus hours={hours} />
               </div>
               <HoursTable title="Speisen" rows={hours} />
-              <HoursTable title="Köşk · Frühstück" rows={breakfast} />
+              <HoursTable title="Frühstück" rows={breakfast} />
               {s.hoursNote && <p style={{ marginTop: 18, fontSize: 14, opacity: 0.7 }}>{s.hoursNote}</p>}
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 26 }}>
                 <a href={tel} className="btn btn-primary">

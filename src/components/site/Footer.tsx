@@ -49,7 +49,7 @@ export function Footer({ s }: { s: SiteSetting }) {
               ))}
               {(s.breakfastHours || []).length > 0 && (
                 <li>
-                  Köşk-Frühstück ab {s.breakfastHours![0].open} Uhr
+                  Frühstück ab {s.breakfastHours![0].open} Uhr
                 </li>
               )}
             </ul>
