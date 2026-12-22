@@ -71,6 +71,7 @@ export interface Config {
     'menu-items': MenuItem;
     media: Media;
     users: User;
+    orders: Order;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +87,7 @@ export interface Config {
     'menu-items': MenuItemsSelect<false> | MenuItemsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    orders: OrdersSelect<false> | OrdersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -99,11 +101,13 @@ export interface Config {
     'home-page': HomePage;
     'site-settings': SiteSetting;
     'legal-pages': LegalPage;
+    'order-settings': OrderSetting;
   };
   globalsSelect: {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
+    'order-settings': OrderSettingsSelect<false> | OrderSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -259,6 +263,10 @@ export interface MenuItem {
    */
   featured?: boolean | null;
   badges?: ('vegetarian' | 'spicy' | 'homemade' | 'new')[] | null;
+  /**
+   * Kann im Online-Shop in den Warenkorb gelegt werden.
+   */
+  orderable?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -288,6 +296,65 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * Laufende Bestellungen bearbeitest du am besten im Bestell-Board.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: number;
+  orderNumber?: string | null;
+  fulfillment: 'pickup' | 'delivery';
+  paymentMethod?: 'cash' | null;
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string | null;
+  deliveryAddress?: {
+    street?: string | null;
+    zip?: string | null;
+    city?: string | null;
+    details?: string | null;
+  };
+  customerNote?: string | null;
+  items?:
+    | {
+        quantity: number;
+        name: string;
+        variant?: string | null;
+        choice?: string | null;
+        lineTotal: number;
+        unitPrice: number;
+        note?: string | null;
+        product?: (number | null) | MenuItem;
+        id?: string | null;
+      }[]
+    | null;
+  subtotal: number;
+  deliveryFee?: number | null;
+  total: number;
+  status: 'new' | 'accepted' | 'ready' | 'out_for_delivery' | 'completed' | 'rejected' | 'cancelled';
+  /**
+   * Leer = so schnell wie möglich
+   */
+  requestedFor?: string | null;
+  /**
+   * Fertig zur Abholung bzw. Lieferung um
+   */
+  estimatedReadyAt?: string | null;
+  rejectionReason?: string | null;
+  publicToken?: string | null;
+  statusHistory?:
+    | {
+        status: 'new' | 'accepted' | 'ready' | 'out_for_delivery' | 'completed' | 'rejected' | 'cancelled';
+        at: string;
+        by?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -328,6 +395,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'orders';
+        value: number | Order;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -418,6 +489,7 @@ export interface MenuItemsSelect<T extends boolean = true> {
   available?: T;
   featured?: T;
   badges?: T;
+  orderable?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -496,6 +568,58 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  orderNumber?: T;
+  fulfillment?: T;
+  paymentMethod?: T;
+  customerName?: T;
+  customerPhone?: T;
+  customerEmail?: T;
+  deliveryAddress?:
+    | T
+    | {
+        street?: T;
+        zip?: T;
+        city?: T;
+        details?: T;
+      };
+  customerNote?: T;
+  items?:
+    | T
+    | {
+        quantity?: T;
+        name?: T;
+        variant?: T;
+        choice?: T;
+        lineTotal?: T;
+        unitPrice?: T;
+        note?: T;
+        product?: T;
+        id?: T;
+      };
+  subtotal?: T;
+  deliveryFee?: T;
+  total?: T;
+  status?: T;
+  requestedFor?: T;
+  estimatedReadyAt?: T;
+  rejectionReason?: T;
+  publicToken?: T;
+  statusHistory?:
+    | T
+    | {
+        status?: T;
+        at?: T;
+        by?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -663,6 +787,139 @@ export interface LegalPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "order-settings".
+ */
+export interface OrderSetting {
+  id: number;
+  /**
+   * Hauptschalter. Aus = Speisekarte ohne Warenkorb, keine Bestellungen möglich.
+   */
+  enabled?: boolean | null;
+  /**
+   * Leer = Name aus den Website-Einstellungen.
+   */
+  shopName?: string | null;
+  /**
+   * Optional: bekommt bei jeder neuen Bestellung eine E-Mail.
+   */
+  notificationEmail?: string | null;
+  /**
+   * Nötig, damit Kunden eine Bestätigung bekommen.
+   */
+  requireEmail?: boolean | null;
+  /**
+   * Eingang, Bestätigung mit Uhrzeit, Ablehnung.
+   */
+  sendCustomerEmails?: boolean | null;
+  slotIntervalMinutes?: number | null;
+  /**
+   * Schutz vor Spaß-Bestellungen – große Bestellungen telefonisch.
+   */
+  maxItemsPerOrder?: number | null;
+  /**
+   * Leer = es gelten die Öffnungszeiten der Website.
+   */
+  orderHours?:
+    | {
+        days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
+        open: string;
+        /**
+         * Über Mitternacht möglich, z. B. 01:00
+         */
+        close: string;
+        id?: string | null;
+      }[]
+    | null;
+  checkoutNotice?: string | null;
+  pickup: {
+    /**
+     * Unabhängig von der anderen Bestellart ein- und ausschaltbar.
+     */
+    enabled?: boolean | null;
+    /**
+     * Für volle Stoßzeiten – auch direkt im Bestell-Board umschaltbar.
+     */
+    paused?: boolean | null;
+    /**
+     * Übliche Zeit von Bestellung bis abholbereit.
+     */
+    leadTimeMinutes: number;
+    minOrderValue?: number | null;
+    /**
+     * Optional. Leer = es gelten die allgemeinen Bestellzeiten.
+     */
+    hours?:
+      | {
+          days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
+          open: string;
+          /**
+           * Über Mitternacht möglich, z. B. 01:00
+           */
+          close: string;
+          id?: string | null;
+        }[]
+      | null;
+    instructions?: string | null;
+  };
+  delivery: {
+    /**
+     * Unabhängig von der anderen Bestellart ein- und ausschaltbar.
+     */
+    enabled?: boolean | null;
+    /**
+     * Für volle Stoßzeiten – auch direkt im Bestell-Board umschaltbar.
+     */
+    paused?: boolean | null;
+    /**
+     * Übliche Zeit von Bestellung bis Lieferung. Bestimmt die frühesten Wunschzeiten.
+     */
+    leadTimeMinutes: number;
+    /**
+     * Gilt zusätzlich zum Mindestwert je Liefergebiet (der höhere zählt).
+     */
+    minOrderValue?: number | null;
+    /**
+     * Optional. Leer = es gelten die allgemeinen Bestellzeiten.
+     */
+    hours?:
+      | {
+          days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
+          open: string;
+          /**
+           * Über Mitternacht möglich, z. B. 01:00
+           */
+          close: string;
+          id?: string | null;
+        }[]
+      | null;
+    instructions?: string | null;
+    /**
+     * Geliefert wird nur in die hier eingetragenen Postleitzahlen.
+     */
+    zones?:
+      | {
+          zip: string;
+          area?: string | null;
+          minOrderValue?: number | null;
+          fee?: number | null;
+          /**
+           * Optional
+           */
+          freeDeliveryFrom?: number | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Gesetzlich muss der Button eindeutig auf die Zahlungspflicht hinweisen (§ 312j BGB). Nur ändern, wenn klar bleibt, dass bezahlt wird.
+   */
+  orderButtonLabel: string;
+  legalNote?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-page_select".
  */
 export interface HomePageSelect<T extends boolean = true> {
@@ -744,6 +1001,77 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 export interface LegalPagesSelect<T extends boolean = true> {
   imprint?: T;
   privacy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "order-settings_select".
+ */
+export interface OrderSettingsSelect<T extends boolean = true> {
+  enabled?: T;
+  shopName?: T;
+  notificationEmail?: T;
+  requireEmail?: T;
+  sendCustomerEmails?: T;
+  slotIntervalMinutes?: T;
+  maxItemsPerOrder?: T;
+  orderHours?:
+    | T
+    | {
+        days?: T;
+        open?: T;
+        close?: T;
+        id?: T;
+      };
+  checkoutNotice?: T;
+  pickup?:
+    | T
+    | {
+        enabled?: T;
+        paused?: T;
+        leadTimeMinutes?: T;
+        minOrderValue?: T;
+        hours?:
+          | T
+          | {
+              days?: T;
+              open?: T;
+              close?: T;
+              id?: T;
+            };
+        instructions?: T;
+      };
+  delivery?:
+    | T
+    | {
+        enabled?: T;
+        paused?: T;
+        leadTimeMinutes?: T;
+        minOrderValue?: T;
+        hours?:
+          | T
+          | {
+              days?: T;
+              open?: T;
+              close?: T;
+              id?: T;
+            };
+        instructions?: T;
+        zones?:
+          | T
+          | {
+              zip?: T;
+              area?: T;
+              minOrderValue?: T;
+              fee?: T;
+              freeDeliveryFrom?: T;
+              id?: T;
+            };
+      };
+  orderButtonLabel?: T;
+  legalNote?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

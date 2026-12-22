@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
+import { CartButton } from '@/plugins/ordering/ui'
 
 const NAV = [
   { href: '/', label: 'Start' },
@@ -59,6 +60,7 @@ export function Header({ phone, telHref }: { phone: string; telHref: string }) {
               </Link>
             ))}
           </nav>
+          <CartButton className="header-cart" />
           <a href={telHref} className="btn btn-primary btn-sm header-cta">
             <Icon name="phone" />
             {phone}

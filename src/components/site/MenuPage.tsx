@@ -27,6 +27,7 @@ export async function MenuPage({ menu }: { menu: 'main' | 'breakfast' }) {
       additives: (i.additives || []) as string[],
       badges: (i.badges || []) as string[],
       choices: (i.choices || []).map((c) => c.label),
+      orderable: (i as { orderable?: boolean | null }).orderable !== false,
     })),
   }))
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './Icon'
+import { AddToCart, useOrderingOptional, type CartProduct } from '@/plugins/ordering/ui'
 
 export type BoardItem = {
   id: number
@@ -13,6 +14,8 @@ export type BoardItem = {
   additives: string[]
   badges: string[]
   choices: string[]
+  /** online orderable (ordering plugin) */
+  orderable?: boolean
 }
 export type BoardCategory = {
   id: number
@@ -33,6 +36,7 @@ const BADGE: Record<string, { label: string; icon: string }> = {
 }
 
 const fmt = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' })
+const asProduct = (i: BoardItem): CartProduct => ({ id: i.id, name: i.name, variants: i.prices, choices: i.choices })
 const norm = (s: string) =>
   s
     .toLocaleLowerCase('de')
@@ -49,6 +53,8 @@ export function MenuBoard({
   allergenNames: Record<string, string>
   additiveNames: Record<string, string>
 }) {
+  const ordering = useOrderingOptional()
+  const canOrder = (i: BoardItem) => Boolean(ordering?.active && i.orderable !== false && i.prices.length > 0)
   const [q, setQ] = useState('')
   const [veg, setVeg] = useState(false)
   const [active, setActive] = useState(categories[0]?.slug)
@@ -133,14 +139,15 @@ export function MenuBoard({
               {c.image && <img src={c.image} alt="" loading="lazy" />}
             </header>
             {c.layout === 'table' ? (
-              <DrinkTables category={c} codeTitle={codeTitle} />
+              <DrinkTables category={c} codeTitle={codeTitle} canOrder={canOrder} />
             ) : (
             <ul className={'menu-list' + (c.layout === 'compact' ? ' compact' : '')}>
               {c.items.map((i) => {
                 const compact = c.layout === 'compact'
                 const sizes = i.prices.length > 2
+                const orderable = canOrder(i)
                 return (
-                  <li key={i.id} className={'menu-item no-thumb' + (sizes ? ' has-sizes' : '')}>
+                  <li key={i.id} className={'menu-item no-thumb' + (sizes ? ' has-sizes' : '') + (orderable ? ' has-add' : '')}>
                     <div className="menu-item-title">
                       <h3>{i.name}</h3>
                       {compact && i.description && <span className="inline-desc">{i.description}</span>}
@@ -184,6 +191,11 @@ export function MenuBoard({
                         ))}
                       </ul>
                     )}
+                    {orderable && (
+                      <div className="menu-add">
+                        <AddToCart product={asProduct(i)} />
+                      </div>
+                    )}
                     {sizes && (
                       <div className="size-pills">
                         {i.prices.map((p, k) => (
@@ -206,11 +218,20 @@ export function MenuBoard({
   )
 }
 
-function DrinkTables({ category, codeTitle }: { category: BoardCategory; codeTitle: (i: BoardItem) => string }) {
+function DrinkTables({
+  category,
+  codeTitle,
+  canOrder,
+}: {
+  category: BoardCategory
+  codeTitle: (i: BoardItem) => string
+  canOrder: (i: BoardItem) => boolean
+}) {
   // Getränke mit Sorten UND mehreren Größen → Preis-Matrix (Sorte × Größe)
   const matrix = category.items.filter((i) => i.prices.length > 1 && i.choices.length > 0)
   const rest = category.items.filter((i) => !matrix.includes(i))
   const showSize = rest.some((i) => i.size)
+  const restOrderable = rest.some(canOrder)
 
   const codes = (i: BoardItem) =>
     i.allergens.length > 0 || i.additives.length > 0 ? (
@@ -223,9 +244,12 @@ function DrinkTables({ category, codeTitle }: { category: BoardCategory; codeTit
     <div className="drink-tables">
       {matrix.map((i) => (
         <div className="drink-block" key={i.id}>
-          <h3 className="drink-title">
-            {i.name} {codes(i)}
-          </h3>
+          <div className="drink-head">
+            <h3 className="drink-title">
+              {i.name} {codes(i)}
+            </h3>
+            {canOrder(i) && <AddToCart product={asProduct(i)} label="Bestellen" />}
+          </div>
           {i.description && <p className="drink-note">{i.description}</p>}
           <div className="table-card">
             <table className="drink-table">
@@ -272,6 +296,11 @@ function DrinkTables({ category, codeTitle }: { category: BoardCategory; codeTit
                   <th scope="col" className="num">
                     Preis
                   </th>
+                  {restOrderable && (
+                    <th scope="col" className="add-col">
+                      <span className="sr-only">Bestellen</span>
+                    </th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -294,6 +323,7 @@ function DrinkTables({ category, codeTitle }: { category: BoardCategory; codeTit
                           </span>
                         ))}
                       </td>
+                      {restOrderable && <td className="add-col">{canOrder(i) && <AddToCart product={asProduct(i)} />}</td>}
                     </tr>
                   )
                 })}

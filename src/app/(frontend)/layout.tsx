@@ -2,8 +2,11 @@ import React from 'react'
 import type { Metadata, Viewport } from 'next'
 import '@fontsource-variable/fraunces/full.css'
 import '@fontsource-variable/manrope/index.css'
+import '@/plugins/ordering/ui/ordering.css'
 import './globals.css'
-import { getSettings } from '@/lib/data'
+import { getSettings, payloadClient } from '@/lib/data'
+import { getPublicOrderingConfig } from '@/plugins/ordering'
+import { OrderingProvider, CartDrawer, FloatingCart } from '@/plugins/ordering/ui'
 import { mapsHref, telHref } from '@/lib/format'
 import { Header } from '@/components/site/Header'
 import { Footer } from '@/components/site/Footer'
@@ -31,6 +34,7 @@ export const viewport: Viewport = { themeColor: '#1b1716' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const s = await getSettings()
+  const ordering = await getPublicOrderingConfig(await payloadClient()).catch(() => null)
   const tel = telHref(s.phone)
   const ticker = (s.tickerMessages || []).map((m) => m.text?.trim()).filter(Boolean) as string[]
 
@@ -57,11 +61,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#inhalt" className="sr-only">
           Zum Inhalt springen
         </a>
-        <Header phone={s.phone} telHref={tel} />
-        <TickerBar messages={ticker} />
-        <main id="inhalt">{children}</main>
-        <Footer s={s} />
-        <ActionBar tel={tel} maps={mapsHref(s.street, s.zip, s.city, s.name)} />
+        <OrderingProvider initialConfig={ordering}>
+          <Header phone={s.phone} telHref={tel} />
+          <TickerBar messages={ticker} />
+          <main id="inhalt">{children}</main>
+          <Footer s={s} />
+          <ActionBar tel={tel} maps={mapsHref(s.street, s.zip, s.city, s.name)} />
+          <CartDrawer />
+          <FloatingCart />
+        </OrderingProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

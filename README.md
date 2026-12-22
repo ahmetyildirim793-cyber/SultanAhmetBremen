@@ -15,6 +15,7 @@ Neue Website für **Sultan Ahmet** (Imbiss am Schweizer Eck, Bremen) mit pflegba
 - `/speisekarte` und `/fruehstueck`: Kategorie-Navigation (sticky), Suche, Veggie-Filter, Allergene/Zusatzstoffe mit Tooltip
 - `/kontakt`: Formular (noch ohne Versand), Kontakt & Öffnungszeiten
 - `/impressum`, `/datenschutz`: im Admin pflegbar
+- `/bestellen` (Kasse) und `/bestellung/<token>` (Live-Status), nur aktiv, wenn die Online-Bestellung eingeschaltet ist
 - Mobil: feste Aktionsleiste (Anrufen · Speisekarte · Route)
 
 ## Admin-Panel (`/admin`)
@@ -23,6 +24,16 @@ Neue Website für **Sultan Ahmet** (Imbiss am Schweizer Eck, Bremen) mit pflegba
 - **Inhalte → Startseite**: Hero-Texte & -Bild, Vorteile, Über-uns-Text, Frühstücksteaser, Galerie
 - **Einstellungen → Restaurant & Kontakt**: Adresse, Telefon, Social Links, Öffnungs- & Frühstückszeiten, Hinweisleiste (z. B. Betriebsurlaub)
 - **Einstellungen → Impressum & Datenschutz**
+
+- **Bestellungen → Bestell-Board** (`/admin/bestellungen`): Küchenansicht fürs Tablet
+- **Bestellungen → Bestell-Einstellungen**: Hauptschalter, Abholung und Lieferung (unabhängig voneinander), Zeiten, Liefergebiete (PLZ), E-Mails
+
+## Online-Bestellung (Barzahlung)
+Das Bestellsystem ist ein eigenständiges, wiederverwendbares Plugin: [`src/plugins/ordering`](src/plugins/ordering/README.md).
+Nach dem Deploy ist es **ausgeschaltet**. So schaltest du es ein:
+1. Für Bestätigungs-Mails die `SMTP_*`-Werte in der `.env` setzen (siehe `.env.example`) und neu deployen
+2. Im Admin unter **Bestell-Einstellungen**: „Online-Bestellungen aktiv“ anhaken, Abholung und/oder Lieferung einstellen und die Liefer-PLZ eintragen
+3. Am Tablet `/admin/bestellungen` öffnen und „Ton aktivieren“ antippen
 
 Beim allerersten Aufruf von `/admin` legt man den ersten Benutzer an (Payload „Create first user“).
 
