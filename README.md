@@ -31,7 +31,7 @@ Neue Website für **Sultan Ahmet** (Imbiss am Schweizer Eck, Bremen) mit pflegba
 ## Online-Bestellung (Barzahlung)
 Das Bestellsystem ist ein eigenständiges, wiederverwendbares Plugin: [`src/plugins/ordering`](src/plugins/ordering/README.md).
 Nach dem Deploy ist es **ausgeschaltet**. So schaltest du es ein:
-1. Für Bestätigungs-Mails die `SMTP_*`-Werte in der `.env` setzen (siehe `.env.example`) und neu deployen
+1. Optional: für Bestätigungs-Mails die `SMTP_*`-Werte in der `.env` setzen (siehe `.env.example`) und neu deployen. Ohne SMTP läuft alles über die Live-Statusseite, das E-Mail-Feld an der Kasse wird ausgeblendet
 2. Im Admin unter **Bestell-Einstellungen**: „Online-Bestellungen aktiv“ anhaken, Abholung und/oder Lieferung einstellen und die Liefer-PLZ eintragen
 3. Am Tablet `/admin/bestellungen` öffnen und „Ton aktivieren“ antippen
 

@@ -89,6 +89,8 @@ export type ResolvedOrderingOptions = Required<
   orderableField: { name: string; defaultValue: boolean } | false
   slugs: { orders: string; settings: string }
   siteUrl: string
+  /** true when the Payload config has an email adapter (e.g. SMTP) */
+  emailEnabled: boolean
 }
 
 /** Public, non-sensitive configuration delivered to the storefront. */
@@ -114,6 +116,8 @@ export type PublicOrderingConfig = {
   currency: string
   locale: string
   requireEmail: boolean
+  /** false = no mails are sent → storefront hides the e-mail field */
+  emailEnabled: boolean
   maxItemsPerOrder: number
   orderButtonLabel: string
   legalNote?: string | null

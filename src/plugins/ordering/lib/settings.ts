@@ -24,6 +24,7 @@ export type OrderSettings = {
   notificationEmail: string | null
   requireEmail: boolean
   sendCustomerEmails: boolean
+  emailEnabled: boolean
   slotIntervalMinutes: number
   maxItemsPerOrder: number
   checkoutNotice: string | null
@@ -65,8 +66,9 @@ export async function loadOrderSettings(payload: Payload, o: ResolvedOrderingOpt
     enabled: Boolean(g?.enabled),
     shopName,
     notificationEmail: g?.notificationEmail || null,
-    requireEmail: g?.requireEmail ?? true,
-    sendCustomerEmails: g?.sendCustomerEmails ?? true,
+    requireEmail: o.emailEnabled && (g?.requireEmail ?? true),
+    sendCustomerEmails: o.emailEnabled && (g?.sendCustomerEmails ?? true),
+    emailEnabled: o.emailEnabled,
     slotIntervalMinutes: num(g?.slotIntervalMinutes, 15),
     maxItemsPerOrder: num(g?.maxItemsPerOrder, 40),
     checkoutNotice: g?.checkoutNotice?.trim() || null,
@@ -139,6 +141,7 @@ export function toPublicConfig(s: OrderSettings, o: ResolvedOrderingOptions, now
     currency: o.currency,
     locale: o.locale,
     requireEmail: s.requireEmail,
+    emailEnabled: s.emailEnabled,
     maxItemsPerOrder: s.maxItemsPerOrder,
     orderButtonLabel: s.orderButtonLabel,
     legalNote: s.legalNote,

@@ -23,6 +23,8 @@ export const orderingPlugin =
   (options: OrderingPluginOptions): Plugin =>
   (incoming: Config): Config => {
     const o = resolveOptions(options)
+    // Without an email adapter no mails are sent (Payload would otherwise log them incl. customer data).
+    o.emailEnabled = Boolean(incoming.email)
     setRuntimeOptions(o)
     const config: Config = { ...incoming }
 

@@ -38,6 +38,7 @@ export function resolveOptions(o: OrderingPluginOptions): ResolvedOrderingOption
     accentColor: o.accentColor ?? '#942900',
     rateLimit: o.rateLimit ?? { windowMs: 10 * 60_000, max: 5 },
     slugs: { orders: o.slugs?.orders ?? 'orders', settings: o.slugs?.settings ?? 'order-settings' },
+    emailEnabled: false,
   }
 }
 

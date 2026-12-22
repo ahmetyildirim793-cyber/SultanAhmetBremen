@@ -75,6 +75,7 @@ export const orderAfterChange: CollectionAfterChangeHook = async ({ doc, previou
 
   const statusChanged = operation === 'update' && previousDoc?.status !== doc.status
   if (operation !== 'create' && !statusChanged) return order
+  if (!o.emailEnabled) return order
 
   const payload = req.payload
   const mailOrder = order as unknown as MailOrder

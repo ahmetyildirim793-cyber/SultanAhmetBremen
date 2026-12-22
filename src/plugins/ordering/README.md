@@ -60,8 +60,11 @@ import { OrderingProvider, CartDrawer, FloatingCart, CartButton, AddToCart, Chec
 
 ## E-Mail (SMTP)
 
-Der Versand läuft über den Payload-Email-Adapter (`@payloadcms/email-nodemailer`). Ohne SMTP-Konfiguration werden
-Mails nur ins Log geschrieben. Ein fehlgeschlagener Versand blockiert die Bestellung nie.
+Der Versand läuft über den Payload-Email-Adapter (`@payloadcms/email-nodemailer`). Ein fehlgeschlagener Versand blockiert die Bestellung nie.
+
+**Ohne SMTP** (kein Email-Adapter in der Payload-Config) erkennt das Plugin das automatisch:
+es verschickt keine Mails und schreibt sie auch nicht ins Log, blendet das E-Mail-Feld an der Kasse aus
+(Datensparsamkeit) und weist Kunden auf die Live-Statusseite hin. Sobald SMTP eingerichtet ist, ist alles wieder aktiv.
 
 ```
 SMTP_HOST=smtp.ionos.de

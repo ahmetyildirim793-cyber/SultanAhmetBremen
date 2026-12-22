@@ -109,7 +109,7 @@ export function Checkout({ apiRoute = '/api', menuPath = '/speisekarte', privacy
         body: JSON.stringify({
           fulfillment,
           requestedFor: when === 'asap' ? null : when,
-          customer: { name, phone, email },
+          customer: { name, phone, email: config.emailEnabled ? email : '' },
           address: fulfillment === 'delivery' ? { street, zip, city: zone?.area || null, details } : null,
           note,
           website,
@@ -193,18 +193,23 @@ export function Checkout({ apiRoute = '/api', menuPath = '/speisekarte', privacy
               <span>Telefon * <small>für Rückfragen</small></span>
               <input required type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={30} />
             </label>
-            <label className="oc-field oc-field--full">
-              <span>E-Mail {config.requireEmail ? '*' : '(optional)'} <small>für die Bestellbestätigung</small></span>
-              <input
-                type="email"
-                required={config.requireEmail}
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                maxLength={120}
-              />
-            </label>
+            {config.emailEnabled && (
+              <label className="oc-field oc-field--full">
+                <span>E-Mail {config.requireEmail ? '*' : '(optional)'} <small>für die Bestellbestätigung</small></span>
+                <input
+                  type="email"
+                  required={config.requireEmail}
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  maxLength={120}
+                />
+              </label>
+            )}
           </div>
+          {!config.emailEnabled && (
+            <p className="oc-small">Nach dem Absenden siehst du auf der nächsten Seite live, wann deine Bestellung bestätigt und fertig ist.</p>
+          )}
         </section>
 
         {fulfillment === 'delivery' && (

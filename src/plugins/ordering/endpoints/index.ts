@@ -172,7 +172,13 @@ export function createEndpoints(o: ResolvedOrderingOptions): Endpoint[] {
           deliveryFee: d.deliveryFee || 0,
           total: d.total,
         },
-        shop: { name: s.shopName, phone: s.shop.phone, address: s.shop.address, pickupInstructions: s.pickup.instructions },
+        shop: {
+          name: s.shopName,
+          phone: s.shop.phone,
+          address: s.shop.address,
+          pickupInstructions: s.pickup.instructions,
+          emailEnabled: s.sendCustomerEmails,
+        },
       })
     },
   }

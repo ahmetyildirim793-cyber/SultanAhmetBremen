@@ -19,7 +19,7 @@ type StatusData = {
     deliveryFee: number
     total: number
   }
-  shop: { name: string; phone: string; address: string; pickupInstructions: string | null }
+  shop: { name: string; phone: string; address: string; pickupInstructions: string | null; emailEnabled?: boolean }
 }
 
 const FINAL: Status[] = ['completed', 'rejected', 'cancelled']
@@ -88,6 +88,9 @@ export function OrderStatus({ token, apiRoute = '/api', initial }: { token: stri
         <p className="oc-status__no">Bestellung {o.orderNumber}</p>
         <h2>{STATUS_CUSTOMER[o.status]}</h2>
         {o.status === 'new' && <p>Wir haben deine Bestellung erhalten und bestätigen gleich die Uhrzeit. Diese Seite aktualisiert sich automatisch.</p>}
+        {!shop.emailEnabled && !FINAL.includes(o.status) && (
+          <p className="oc-hint">Tipp: Lass diese Seite offen oder speichere den Link – hier siehst du den aktuellen Stand deiner Bestellung.</p>
+        )}
         {o.estimatedReadyAt && !failed && o.status !== 'completed' && (
           <p className="oc-status__eta">
             {delivery ? 'Lieferung gegen' : 'Abholbereit um'} <b>{fmt.time(o.estimatedReadyAt)} Uhr</b>
